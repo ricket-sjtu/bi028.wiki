@@ -1,4 +1,4 @@
-不论在运行Python还是R或者其他一些程序的时候，我们常常会碰到类似“Error: GLIBC_2.16 not found”的错误，这是由于操作系统默认安装的GLIBC版本不匹配的问题，一般有两种解决方式，这里我们只介绍第一种方式：
+在运行Python还是R或者其他一些程序的时候，我们常常会碰到类似“Error: GLIBC_2.16 not found”的错误，这是由于操作系统默认安装的GLIBC版本不匹配的问题，一般有两种解决方式，这里我们只介绍第一种方式：
 
 从[http://www.rpmfind.net](http://www.rpmfind.net)下载该版本的glibc，解压到某个目录，然后设置环境变量```LD_LIBRARY_PATH```，继而调用该版本下的ld.so，启动R或者Python即可：
 ```
