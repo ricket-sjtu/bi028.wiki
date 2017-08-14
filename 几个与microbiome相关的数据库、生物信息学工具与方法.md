@@ -1,4 +1,4 @@
->>>The microbiota of the human gastrointestinal tract is estimated to include between 500 and 1000 species, and plays a critical role in our sustenance, immune system development and protection against infection.
+>>The human gut microbiota is estimated to be comprised of around 500 to 1000 species, and plays a crucial role in body sustenance, immune system development, protection against infection and also metabolic activities.
 
 ## 微生物组学数据库
 1. Human Microbiome Project (HMP): http://www.hmpdacc.org
