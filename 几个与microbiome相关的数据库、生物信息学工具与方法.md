@@ -25,4 +25,6 @@
 
 
 ## 物种分类水平
-Family - Genus - Species - Strain - Genome
+物种分类的层次为：Domain （域） - Kindom （界） - Phylum (门) - Class （纲） - Order （目） - Family （科） - Genus （属） - Species （种） - Strain - Genome
+
+例如，人的分类：Eukarya (真核域) - Animalia (动物界) - Chordata (脊索动物门) - Mammalia (哺乳纲) - Primates (灵长目) - Hominidae (人科) - Homo (人属) - H. sapiens (智人)
