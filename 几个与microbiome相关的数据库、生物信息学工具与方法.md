@@ -22,9 +22,19 @@
 3. Kraken algorithm to classify whole-genome metagenomic reads based on a $k$-mer lowest common ancestor database generated from whole genome sequences
 4. 
 
-
-
 ## 物种分类水平
 物种分类的层次为：Domain （域） - Kindom （界） - Phylum (门) - Class （纲） - Order （目） - Family （科） - Genus （属） - Species （种） - Strain - Genome
 
 例如，人的分类：Eukarya (真核域) - Animalia (动物界) - Chordata (脊索动物门) - Mammalia (哺乳纲) - Primates (灵长目) - Hominidae (人科) - Homo (人属) - H. sapiens (智人)
+
+我们在使用qiime时候，物种分类水平依次从高到低为：
+- Level 1 = Kingdom (e.g Bacteria)
+- Level 2 = Phylum (e.g Actinobacteria) 
+- Level 3 = Class (e.g Actinobacteria) 
+- Level 4 = Order (e.g Actinomycetales)
+- Level 5 = Family (e.g Streptomycetaceae) 
+- Level 6 = Genus (e.g Streptomyces) 
+- Level 7 = Species (e.g mirabilis)
+
+## 物种多样性度量 （Diversity metrics）
+
