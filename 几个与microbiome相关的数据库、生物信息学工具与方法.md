@@ -38,3 +38,19 @@
 
 ## 物种多样性度量 （Diversity metrics）
 
+## 参数型统计方法
+- 两组的比较：t-test
+- 多组比较：Analysis of Variance (ANOVA)
+- 两个连续变量：Linear regression，可以加入其他变量进行校正
+- 非连续正态outcome：Generalized linear model (GLM)
+- 相关性分析：Pearson's correlation test
+
+## 非参数型统计方法
+
+非参数型统计方法相比参数型方法来说，由于不需要很强的分布假设，相对更加安全和保守，因此，如果不需要引入协变量校正的话，推荐使用非参数统计方法。例如：
+- 两组样本的比较：Mann-Whitney U-test （Wilcoxon rank-sum test or Wilcoxon signed rank test）
+- 多组样本的比较：Kruscal-wallis test
+- 两个连续变量的检验：Spearman相关性检验
+
+但是如果需要对confounder进行校正，则非参数型方法不推荐使用。
+- 
