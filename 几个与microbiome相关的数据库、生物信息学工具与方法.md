@@ -22,6 +22,18 @@
 3. Kraken algorithm to classify whole-genome metagenomic reads based on a $k$-mer lowest common ancestor database generated from whole genome sequences
 4. 
 
+
+### 常用R包（BioConductor）
+1. `ALDEx2`：考虑样本个体变异的丰度差异分析工具
+2. `biomformat`：BIOM文件格式的R接口包
+3. `dada2`：基于扩增子测序（amplicon sequencing）的准确、高精度的样本分析
+4. `DECIPHER`：处理、分析和操作生物序列数据的工具
+5. `DirichletMultinomial`：基于Dirichlet-Multinomial混合分布的微生物组数据的机器学习工具
+6. `metagenomeFeatures`：标记-基因序列的物种注释研究
+7. `metagenomeSeq`：稀疏高通量测序的统计分析
+8. `mmnet`：系统生物学的宏基因组分析流程
+9. `PathoStat`：PathoStat的微生物组数据统计分
+
 ## 物种分类水平
 物种分类的层次为：Domain （域） - Kindom （界） - Phylum (门) - Class （纲） - Order （目） - Family （科） - Genus （属） - Species （种） - Strain - Genome
 
