@@ -51,6 +51,6 @@
 - 两组样本的比较：Mann-Whitney U-test （Wilcoxon rank-sum test or Wilcoxon signed rank test）
 - 多组样本的比较：Kruscal-wallis test
 - 两个连续变量的检验：Spearman相关性检验
+- 但是如果需要对confounder进行校正，则非参数型方法不推荐使用。
 
-但是如果需要对confounder进行校正，则非参数型方法不推荐使用。
-- 
+## 复杂生物网络分析
