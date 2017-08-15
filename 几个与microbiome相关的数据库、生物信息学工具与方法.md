@@ -6,7 +6,7 @@
 3. The Human Pan-Microbe Communities Database (HPMCD): http://www.hpmcd.org
 4. MG-RAST
 5. EBI metagenomics portal (EMP)
-6. 
+6. Human Oral Microbiome Database (HOMD): http://www.homd.org
 
 ## 微生物组学常用分析工具
 1. QIIME： 
