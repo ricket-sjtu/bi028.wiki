@@ -10,7 +10,8 @@
 - Sequencing coverage
 > Depth of coverage and Breadth of coverage.
 ![coverage](https://e160ff53-a-62cb3a1a-s-sites.googlegroups.com/site/wiki4metagenomics/pdf/definition/coverage-read-depth/coverage_breadth_depth.png?attachauth=ANoY7cq4pnwZaj1erp1HU8BM1Qw-2k1s3DXcCZAcWQl5eQ8cclF4lG4VQYt85wdMxIbGMMSa6ZJg8vxyPr-nYIbslcrwdI19dcJIaI33CefigyvMublk8qxDInkEpxfDdpzieIGJdzKPiIUd5-QFQzLr27Fqz9yICf_2tFg9-wAkz4RwscFK1-YUf4wgUbiKNkYOYpZUEZxcB9QiydmOMJPpjJouIpYgdrJqYsRY8B1nHSron8BdLKgX2ZdPR87qaJMh0GlDuQGtwaLuov31ILshZE4t4EWHzNK4t4e941pgSBmYA_fCLeE%3D&attredirects=0)
-
+- contigs (重叠群)
+> __Contigs__ are contiguous fragments of DNA sequence from an incomplete draft genome. __Chimeric contigs__ are contigs that combine sequences from more than one genome. Short sequence reads from two different genomes can be incorrectly assembled into one contig due to a short region of similar sequence.
 
 ## 微生物组学数据库
 1. Human Microbiome Project (HMP): http://www.hmpdacc.org
