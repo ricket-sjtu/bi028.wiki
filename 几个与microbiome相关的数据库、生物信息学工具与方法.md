@@ -1,5 +1,17 @@
 >The human gut microbiota is estimated to be comprised of around 500 to 1000 species, and plays a crucial role in body sustenance, immune system development, protection against infection and also metabolic activities.
 
+## 关键概念
+- Operational taxonomic unit (OTU)
+> An operational taxonomic unit (OTU) is an operational definition used to classify groups of closely related individuals. Sequences can be clustered according to their similarity to one another, and OTUs are defined based on the similarity threshold (usually 97% similarity at genus level, and 98% or 99% at species level) set by the researcher.
+- Alpha-diversity
+> Species richness (number of taxa) within a microbial environment.
+- Beta-diversity
+> Diversity in microbial community between different environments.
+- Sequencing coverage
+> Depth of coverage and Breadth of coverage.
+![coverage](https://e160ff53-a-62cb3a1a-s-sites.googlegroups.com/site/wiki4metagenomics/pdf/definition/coverage-read-depth/coverage_breadth_depth.png?attachauth=ANoY7cq4pnwZaj1erp1HU8BM1Qw-2k1s3DXcCZAcWQl5eQ8cclF4lG4VQYt85wdMxIbGMMSa6ZJg8vxyPr-nYIbslcrwdI19dcJIaI33CefigyvMublk8qxDInkEpxfDdpzieIGJdzKPiIUd5-QFQzLr27Fqz9yICf_2tFg9-wAkz4RwscFK1-YUf4wgUbiKNkYOYpZUEZxcB9QiydmOMJPpjJouIpYgdrJqYsRY8B1nHSron8BdLKgX2ZdPR87qaJMh0GlDuQGtwaLuov31ILshZE4t4EWHzNK4t4e941pgSBmYA_fCLeE%3D&attredirects=0)
+
+
 ## 微生物组学数据库
 1. Human Microbiome Project (HMP): http://www.hmpdacc.org
 2. Human Oral Microbiome Database (HOMD): http://www.homd.org
