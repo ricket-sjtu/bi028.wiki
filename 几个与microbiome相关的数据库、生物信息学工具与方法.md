@@ -33,6 +33,10 @@
 7. `metagenomeSeq`：稀疏高通量测序的统计分析
 8. `mmnet`：系统生物学的宏基因组分析流程
 9. `PathoStat`：PathoStat的微生物组数据统计分
+10. `philr`：基于系统进化划分的宏基因组数据ILR变换(Isometric Log-Ratio transform)
+11. `phyloseq`：高通量微生物组数据的处理和分析工具
+12. `rRDP`：RDP分类器的R接口程序
+13. `sparseDOSSA`：基于模型的贝叶斯模拟丰度数据
 
 ## 物种分类水平
 物种分类的层次为：Domain （域） - Kindom （界） - Phylum (门) - Class （纲） - Order （目） - Family （科） - Genus （属） - Species （种） - Strain - Genome
