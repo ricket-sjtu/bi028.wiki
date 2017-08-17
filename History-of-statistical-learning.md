@@ -20,6 +20,7 @@
 - $p$: number of variables;
 - $\mathbf{X}$: $n \times p$ matrix of observations;
 - $x_{ij}$: $j$-th variable for the $i$-th observation;
+
 $$
 \mathbf{X} = \begin{pmatrix}
 x_{11} & x_{12} & \cdots & x_{1p}\\
