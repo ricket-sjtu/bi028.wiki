@@ -15,3 +15,7 @@
 - 1986, Hastie and Tibshrani
 > Generalized additive models (GAMs), nonlinear extension to GLMs
 
+## Notational conventions
+
+$n$: number of observations;
+$p$: number of variables;
