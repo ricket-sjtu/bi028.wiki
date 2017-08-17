@@ -17,5 +17,6 @@
 
 ## Notational conventions
 
-$n$: number of observations;
-$p$: number of variables;
+$$n$$: number of observations;
+
+$$p$$: number of variables;
