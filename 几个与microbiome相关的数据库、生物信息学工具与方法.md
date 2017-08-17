@@ -12,6 +12,10 @@
 ![coverage](https://e160ff53-a-62cb3a1a-s-sites.googlegroups.com/site/wiki4metagenomics/pdf/definition/coverage-read-depth/coverage_breadth_depth.png?attachauth=ANoY7cq4pnwZaj1erp1HU8BM1Qw-2k1s3DXcCZAcWQl5eQ8cclF4lG4VQYt85wdMxIbGMMSa6ZJg8vxyPr-nYIbslcrwdI19dcJIaI33CefigyvMublk8qxDInkEpxfDdpzieIGJdzKPiIUd5-QFQzLr27Fqz9yICf_2tFg9-wAkz4RwscFK1-YUf4wgUbiKNkYOYpZUEZxcB9QiydmOMJPpjJouIpYgdrJqYsRY8B1nHSron8BdLKgX2ZdPR87qaJMh0GlDuQGtwaLuov31ILshZE4t4EWHzNK4t4e941pgSBmYA_fCLeE%3D&attredirects=0)
 - contigs (重叠群)
 > __Contigs__ are contiguous fragments of DNA sequence from an incomplete draft genome. __Chimeric contigs__ are contigs that combine sequences from more than one genome. Short sequence reads from two different genomes can be incorrectly assembled into one contig due to a short region of similar sequence.
+- Bacterial strain
+> A strain is a low-level taxonomic rank describing genetic variants or subtypes of a species. Theoretically, a strain lineage refers to genetically identical genomes, but practically also *closely related variants are considered as the same strain*. With an increasing number of mutations or acquisition of new genes (horizontal gene transfer, HGT) a strain can evolve in an order to be considered as a different strain.
+
+
 
 ## 微生物组学数据库
 1. Human Microbiome Project (HMP): http://www.hmpdacc.org
@@ -92,3 +96,9 @@
 2. `etec16s`：用肠毒素大肠杆菌和环丙沙星相继处理过的人肠道微生物的个体特异性变化数据
 3. `msd16s`：健康人与中度和严重腹泻病人的16S-rRNA表达数据
 4. `rRDPData`：RDP分类器的默认数据库
+
+
+
+## 相关方法发表文章
+1. Matthias Scholz1, et al. Strain-level microbial epidemiology and population genomics from shotgun metagenomics. Nature Methods 13, 435–438, 2016.
+2. Li, D., Liu, C-M., Luo, R., Sadakane, K., and Lam, T-W.. MEGAHIT: An ultra-fast single-node solution for large and complex metagenomics assembly via succinct de Bruijn graph. Bioinformatics, 2015.
