@@ -1,5 +1,3 @@
-
-<script type="text/javascript" src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=default"></script>
 > Inspired by the advent of machine learning and other disciplines, statistical learning has emerged as the subfield of statistics, focused on the nonsupervised and supervised modeling and predictions. Nowadays, statistical learning has transitted from academic to mainstream field.
 
 ## The short history of statistical learning
@@ -17,9 +15,10 @@
 - 1986, Hastie and Tibshrani
 > Generalized additive models (GAMs), nonlinear extension to GLMs
 
+<script type="text/javascript" src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=default"></script>
 ## Notational conventions
-- $n$: number of observations;
-- $p$: number of variables;
+- \\(n)\\: number of observations;
+- \\(p)\\: number of variables;
 - $\mathbf{X}$: $n \times p$ matrix of observations;
 - $x_{ij}$: $j$-th variable for the $i$-th observation;
 
