@@ -1,3 +1,5 @@
+
+<script type="text/javascript" src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=default"></script>
 > Inspired by the advent of machine learning and other disciplines, statistical learning has emerged as the subfield of statistics, focused on the nonsupervised and supervised modeling and predictions. Nowadays, statistical learning has transitted from academic to mainstream field.
 
 ## The short history of statistical learning
