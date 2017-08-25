@@ -98,6 +98,16 @@
 4. `rRDPData`：RDP分类器的默认数据库
 
 
+## 多元统计方法（Multivariate statistical methods）
+### 排序方法（ordination）
+
+#### 直接法
+1. 非度量多维定标算法（Non-metric multi-dimensionality scaling, NMDS）
+2. 
+
+## 间接法
+
+
 
 ## 相关方法发表文章
 1. Matthias Scholz1, et al. Strain-level microbial epidemiology and population genomics from shotgun metagenomics. Nature Methods 13, 435–438, 2016.
