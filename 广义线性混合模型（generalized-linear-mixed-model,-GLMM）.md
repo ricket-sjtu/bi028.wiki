@@ -20,8 +20,14 @@ GLMM对于应变量的要求可不符合正态分布，如可以是二分类（b
 那么，为什么不用GLM模型呢？这是因为，GLM模型虽然能够使用多种不同的分布（二项式分布、泊松分布、负二项分布、gamma分布等），但同时假设观察之间的独立性，然而在实际工作中，这往往不现实。这时候，就要使用到广义线性混合模型GLMM。
 
 ## 使用GLMM的软件包
-- R语言中的`lme4`，`nlme`；
-- SAS中的`GLIMMIX`过程模块；
+- R语言中的`nlme`：`lme()`应用于线性混合模型，`nlme()`应用于非线性混合模型。可以定义复杂的方差结构，不支持广义线性混合模型（GLMM）,对于镶嵌结构（nested）的随机因子定义简单，但对于交叉的随机因子（crossed）定义困难；
+- R语言中的`lme4`：`nlme`的进一步扩展，支持GLMM，很难处理交叉的随机因子，运行速度要快于`nlme`；
+- R语言中的`MCMCglmm`：用马尔可夫链蒙特卡罗(Markov Chain Monte Carlo，MCMC)的方法拟合模型，贝叶斯先验分布，可以定义一些复杂的方差结构（heterogeneous yes， AR1 no）；
+- SAS中的`PROC GLIMMIX`模块支持了Laplace approximation和adaptive Gaussian quadrature方法，但对于复杂的模型，用的还是PQL方法；
+- SAS中的`PROC MIXED`模块执行一般线性混合模型（LMM）；
 - `ASReml`
-- `ASReml-R`包
+- `ASReml-R`包：是ASReml软件的R版本，运算速度快，支持复杂的模型（随机因子的定义G矩阵和残差矩阵的定义R矩阵），支持系谱信息和多性状分析，在动物、作物、林木、水产育种和科研中应用广发。
 - GenStat软件的`GLMM`模型
+
+### 比较分析
+![](http://glmm.wikidot.com/pkg-comparison)
