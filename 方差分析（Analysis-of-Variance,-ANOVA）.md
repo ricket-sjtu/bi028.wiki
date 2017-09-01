@@ -39,3 +39,39 @@
   - Fligner-Killeen检验：`fligner.test(){stats}`
   - Brown-Forsythe检验：`hov(){HH}`
 3. 无离群点（离群点影响方差齐性检验的准确性）：`outlierTest(){car}`
+
+### 多重比较分析（multiple comparisons）
+1. `pairwise.t.test(){stats}`可进行两两t-检验；
+2. `TukeyHSD(){stats}`是进行多重检验的首选；
+3. `glht(){multcomp}`除了适用于`lm`以外，还适用于`glm`对象
+
+## 单因素协方差分析（mono-factorial ANCOVA）
+
+ANCOVA是对ANOVA的扩展，包含一个或多个协变量（covariates）。
+- 调整后的组均值（也就是去除了协变量的效应后的组均值）可用`effect(){effects}`；
+- `{multcomp}`可用来检验用户自定义的均值假设；
+- 绘图可通过`ancova(){HH}`函数进行；
+- 评估检验的假设条件：
+  * 正态性假设；
+  * 方差齐性假设；
+  * 回归斜率相同假设：如果因子与协变量的交互项不显著，则支持斜率相同的假设。
+
+## 双因素方差分析（Bi-factorial ANOVA）
+- 双因素方差分析同单因素方差分析，多重检验和假设验证也同上；
+- 结果的可视化推荐使用`interaction2wt(){HH}`函数，该函数能展示任意复杂度多因素设计的主效应（箱线图）和交互效应。
+
+## 重复测量方差分析（repeated measured ANOVA）
+
+
+## 多元方差分析（multivariate ANOVA, MANOVA）
+
+当应变量超过一个时，需要用到多元方差分析进行分析。
+- 可用`manova(){stats}`函数进行分析；
+- 假设检验：
+  * 多元正态性假设；
+  * 方差-协方差矩阵同质性假设
+
+### 稳健多元方差分析和非参数多元方差分析
+当多元正态性假设和方差-协方差同质性假设不能满足，或者存在多元离群点时，需要用到稳健多元方差分析或非参数多元方差分析：
+- 稳健多元方差分析用`Wilks.test(){rrcov}`函数实现；
+- 非参数多元方差分析用`adonis(){vegan}`函数实现
