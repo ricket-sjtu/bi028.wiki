@@ -30,4 +30,4 @@ GLMM对于应变量的要求可不符合正态分布，如可以是二分类（b
 - GenStat软件的`GLMM`模型
 
 ### 比较分析
-![](http://glmm.wikidot.com/pkg-comparison)
+![软件包的比较分析](http://glmm.wikidot.com/pkg-comparison)
