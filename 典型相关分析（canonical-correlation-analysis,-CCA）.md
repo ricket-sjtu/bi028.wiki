@@ -93,6 +93,7 @@ for (i in 1:3){
 corcoef.test <- function(cor, n, p, q, alpha=.05) {
   #@cor - correlation coefficients;
   #@n - sample size; n>p+q
+  #@p, q - number of variables in set 1 and set 2
   #@alpha - confidence level
   m <- length(cor)
   Q <- rep(0, m)
