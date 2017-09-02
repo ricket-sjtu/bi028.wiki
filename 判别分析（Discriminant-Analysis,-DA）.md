@@ -24,11 +24,11 @@ discriminant.bayes <- function(TrnX1, TrnX2, rate=1, TstX=NULL, var.equal=FALSE)
   if (!is.matrix(TrnX2)) TrnX2 <- as.matrix(TrnX2)
   nx <- nrow(TstX)
   blong <- matrix(rep(0, nx), nrow=1, byrow=TRUE, 
-                  dimnames=c("blong", 1:nx))
+                  dimnames=list("blong", 1:nx))
   mu1 <- colMeans(TrnX1)
   mu2 <- colMeans(TrnX2)
   if (var.equal) {
-    S <- var(rbind(TrnX1, TrnX2)
+    S <- var(rbind(TrnX1, TrnX2))
     beta <- 2*log(rate)
     w <- mahalanobis(TstX, mu2, S) - mahalanobis(TstX, mu1, S)
   } else {
@@ -49,6 +49,6 @@ TrnX2<-matrix(c(22.1, 21.6, 22.0, 22.8, 22.7, 21.5, 22.1, 21.4,
              ncol=2)
 p <- nrow(TrnX1)
 q <- nrow(TrnX2)
-discriminiant.bayes(TrnX1, TrnX2, rate=q/p,var.equal=TRUE)
-discriminiant.bayes(TrnX1, TrnX2, rate=q/p)
+discriminant.bayes(TrnX1, TrnX2, rate=q/p,var.equal=TRUE)
+discriminant.bayes(TrnX1, TrnX2, rate=q/p)
 ```
