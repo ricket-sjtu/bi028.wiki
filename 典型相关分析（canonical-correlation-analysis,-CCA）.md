@@ -75,7 +75,7 @@ test.data <- data.frame(
   Y1=c( 5, 12, 13, 8, 15, 17, 14, 6, 4, 15, 2, 12, 4, 6, 17, 13, 1, 12, 11, 2),
   Y2=c(162, 101, 155, 101, 200, 120, 215, 70, 60, 225, 110, 105, 101, 125, 251, 210, 50, 210, 230, 110),
   Y3=c(60, 101, 58, 38, 40, 38, 105, 31, 25, 73, 60, 37, 42, 40, 250, 115, 50, 120, 80, 43)
-  )f
+  )
 test.data <- scale(test.data)
 ca <- cancor(test.data[, 1:3], test.data[, 4:6], 
              xcenter=TRUE, ycenter=TRUE)
@@ -87,3 +87,33 @@ for (i in 1:3){
   plot(U[, i], V[, i], xlab=paste0('U', i), ylab=paste0('V', i))
 }
 ```
+
+## 相关系数检验
+```
+corcoef.test <- function(cor, n, p, q, alpha=.05) {
+  #@cor - correlation coefficients;
+  #@n - sample size; n>p+q
+  #@alpha - confidence level
+  m <- length(cor)
+  Q <- rep(0, m)
+  lambda <- 1
+
+  for (k in m:1) {
+    lambda <- lambda * (1 - cor[k]^2)
+    Q[k] <- -log(lambda)
+  }
+
+  s <- 0
+  i <- m
+  for (k in 1:m) {
+    Q[k] <- (n-k+1-1/2*(p+q+3)+s)*Q[k]
+    chi <- pchisq(Q[k], (p-k+1)*(q-k+1))
+    if (chi > alpha) {
+      i <- k-1; break
+    }
+    s <- s + 1/cor[k]^2
+  }
+  i
+}
+```
+函数返回结果挑选第几对典型相关系数，以及典型相关对。
