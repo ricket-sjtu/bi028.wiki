@@ -52,3 +52,49 @@ q <- nrow(TrnX2)
 discriminant.bayes(TrnX1, TrnX2, rate=q/p,var.equal=TRUE)
 discriminant.bayes(TrnX1, TrnX2, rate=q/p)
 ```
+
+### 多总体贝叶斯判别分析
+```
+multiclass.discriminant.bayes <- function(TrnX, TrnG, p=rep(1, length(levels(TrnG))), TstX=NULL, var.equal=FALSE) {
+  if (!is.factor(TrnG)) {
+    mx <- nrow(TrnX); mg <- nrow(TrnG)
+    TrnX <- rbind(TrnX, TrnG)
+    TrnG <- factor(rep(1:2, c(mx, mg)))
+  }
+  if (is.null(TstX)) TstX <- TrnX
+  if (is.vector(TstX)) TstX <- as.matrix(TstX)
+  else if (!is.matrix(TstX)) TstX <- as.matrix(TstX)
+  if (!is.matrix(TrnX)) TrnX <- as.matrix(TrnX)
+
+  nx <- nrow(TstX)
+  blong <- matrix(rep(0, nx), nrow=1, dimnames=list("blong", 1:nx))
+
+  g <- length(levels(TrnG))
+  mu <- matrix(0, nrow=g, ncol=ncol(TrnX))
+  for (i in 1:g) {
+    mu[i, ] <- colMeans(TrnX[TrnG==i, ])
+  }
+  D <- matrix(0, nrow=g, ncol=nx)
+  if (var.equal) {
+    for (i in 1:g) {
+      d2 <- mahalanobis(TstX, mu[i, ], var(TrnX))
+      D[i,] <- d2 - 2*log(p[i])
+    }
+  } else {
+    for (i in 1:g) {
+      S <- var(TrnX[TrnG==i,])
+      d2 <- mahalanobis(TstX, mu[i, ], S)
+      D[i,] <- d2 - 2*log(p[i]) - log(det(S)) 
+    }
+  }
+  for (j in 1:nx) blong[j] <- which.min(D[,j])
+
+  blong
+}
+
+data(iris)
+X<-iris[,1:4]
+G<-gl(3,50)
+multiclass.discriminant.bayes(X, G, var.equal=T)
+multiclass.discriminant.bayes(X, G)
+```
