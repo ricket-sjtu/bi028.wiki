@@ -21,3 +21,14 @@ g(y_i) & 1-p_i
 $$
 -->
 <a href="https://www.codecogs.com/eqnedit.php?latex=$$&space;y_i&space;\sim&space;\begin{cases}&space;0&space;&&space;p_i\\&space;g(y_i)&space;&&space;1-p_i\\&space;\end{cases}&space;$$" target="_blank"><img src="https://latex.codecogs.com/gif.latex?$$&space;y_i&space;\sim&space;\begin{cases}&space;0&space;&&space;p_i\\&space;g(y_i)&space;&&space;1-p_i\\&space;\end{cases}&space;$$" title="$$ y_i \sim \begin{cases} 0 & p_i\\ g(y_i) & 1-p_i\\ \end{cases} $$" /></a>
+
+其中$p_i$表示贝努利过程中事件发生的概率，也就是“过多零（extra zero）”发生的概率；而$g(y_i)$表示观察来源于第二个过程，服从泊松或者负二项分布。观察值中的零一部分来自那些始终不可能发生事件的个体，概率为$p_i$；而另一部分来自于泊松分布或者负二项分布理论的计数值0，概率为$1-p_i$。因此，$Y=y_i$的概率密度为
+<!--
+$$
+\begin{array}{lcl}
+p(y_i=0 | x_i) &=& p_i + (1-p_i)g(0)\\
+p(y_i | x_i) &=& (1-p_i)g(y_i)
+\end{array}
+$$
+-->
+<a href="https://www.codecogs.com/eqnedit.php?latex=\begin{array}{lcl}&space;p(y_i=0&space;|&space;x_i)&space;&=&&space;p_i&space;&plus;&space;(1-p_i)g(0)\\&space;p(y_i&space;|&space;x_i)&space;&=&&space;(1-p_i)g(y_i)&space;\end{array}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\begin{array}{lcl}&space;p(y_i=0&space;|&space;x_i)&space;&=&&space;p_i&space;&plus;&space;(1-p_i)g(0)\\&space;p(y_i&space;|&space;x_i)&space;&=&&space;(1-p_i)g(y_i)&space;\end{array}" title="\begin{array}{lcl} p(y_i=0 | x_i) &=& p_i + (1-p_i)g(0)\\ p(y_i | x_i) &=& (1-p_i)g(y_i) \end{array}" /></a>
