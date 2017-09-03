@@ -12,10 +12,12 @@
 也就是说，将模型泛化为一个混合模型——事件发生与否的`logit`模型以及事件发生次数的`Poisson`或`Negative-Binomial`模型。零膨胀计数模型实际上就是一种针对零较多且符合等离散（epi-dispersed）的泊松分布模型或过离散（over-dispersed）的负二项分布模型的数据进行的复合计数模型。
 
 ### 零膨胀计数模型的复合概率分布
+<!--
 $$
 y_i \sim \begin{cases}
 0 & p_i\\
 g(y_i) & 1-p_i
 \end{cases}
 $$
+-->
 <a href="https://www.codecogs.com/eqnedit.php?latex=$$&space;y_i&space;\sim&space;\begin{cases}&space;0&space;&&space;p_i\\&space;g(y_i)&space;&&space;1-p_i\\&space;\end{cases}&space;$$" target="_blank"><img src="https://latex.codecogs.com/gif.latex?$$&space;y_i&space;\sim&space;\begin{cases}&space;0&space;&&space;p_i\\&space;g(y_i)&space;&&space;1-p_i\\&space;\end{cases}&space;$$" title="$$ y_i \sim \begin{cases} 0 & p_i\\ g(y_i) & 1-p_i\\ \end{cases} $$" /></a>
