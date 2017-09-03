@@ -42,3 +42,6 @@ $$
 - `probit`连接函数：<!--$p_i = \Phi(w_i^T \gamma) = \int_0^{w_i^T \gamma} \frac{1}{\sqrt{2 \pi}} \exp(-\mu^2/2) d \mu$--> <a href="https://www.codecogs.com/eqnedit.php?latex=p_i&space;=&space;\Phi(w_i^T&space;\gamma)&space;=&space;\int_0^{w_i^T&space;\gamma}&space;\frac{1}{\sqrt{2&space;\pi}}&space;\exp(-\mu^2/2)&space;d&space;\mu" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p_i&space;=&space;\Phi(w_i^T&space;\gamma)&space;=&space;\int_0^{w_i^T&space;\gamma}&space;\frac{1}{\sqrt{2&space;\pi}}&space;\exp(-\mu^2/2)&space;d&space;\mu" title="p_i = \Phi(w_i^T \gamma) = \int_0^{w_i^T \gamma} \frac{1}{\sqrt{2 \pi}} \exp(-\mu^2/2) d \mu" /></a>
 
 这里$w_i \in \mathbb{R}^q$为零膨胀自变量向量，$\gamma \in \mathbb{R}^q$为零膨胀参数。
+
+### 零膨胀泊松模型（zero-inflated Poisson model, ZIP）
+零膨胀泊松模型中，<!--$g(y_i) = \frac{\exp(-\mu_i)\mu_i^{y_i}}{y_i!}$--><a href="https://www.codecogs.com/eqnedit.php?latex=g(y_i)&space;=&space;\frac{\exp(-\mu_i)\mu_i^{y_i}}{y_i!}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?g(y_i)&space;=&space;\frac{\exp(-\mu_i)\mu_i^{y_i}}{y_i!}" title="g(y_i) = \frac{\exp(-\mu_i)\mu_i^{y_i}}{y_i!}" /></a>
