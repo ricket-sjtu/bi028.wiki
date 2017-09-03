@@ -27,8 +27,8 @@ $$
 $$
 \begin{array}{lcl}
 p(y_i=0 | x_i) &=& p_i + (1-p_i)g(0)\\
-p(y_i | x_i) &=& (1-p_i)g(y_i)
+p(y_i | x_i) &=& (1-p_i)g(y_i), y_i > 0
 \end{array}
 $$
 -->
-<a href="https://www.codecogs.com/eqnedit.php?latex=\begin{array}{lcl}&space;p(y_i=0&space;|&space;x_i)&space;&=&&space;p_i&space;&plus;&space;(1-p_i)g(0)\\&space;p(y_i&space;|&space;x_i)&space;&=&&space;(1-p_i)g(y_i)&space;\end{array}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\begin{array}{lcl}&space;p(y_i=0&space;|&space;x_i)&space;&=&&space;p_i&space;&plus;&space;(1-p_i)g(0)\\&space;p(y_i&space;|&space;x_i)&space;&=&&space;(1-p_i)g(y_i)&space;\end{array}" title="\begin{array}{lcl} p(y_i=0 | x_i) &=& p_i + (1-p_i)g(0)\\ p(y_i | x_i) &=& (1-p_i)g(y_i) \end{array}" /></a>
+<a href="https://www.codecogs.com/eqnedit.php?latex=\begin{array}{lcl}&space;p(y_i=0&space;|&space;x_i)&space;&=&&space;p_i&space;&plus;&space;(1-p_i)g(0)\\&space;p(y_i&space;|&space;x_i)&space;&=&&space;(1-p_i)g(y_i),&space;y_i&space;>&space;0&space;\end{array}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\begin{array}{lcl}&space;p(y_i=0&space;|&space;x_i)&space;&=&&space;p_i&space;&plus;&space;(1-p_i)g(0)\\&space;p(y_i&space;|&space;x_i)&space;&=&&space;(1-p_i)g(y_i),&space;y_i&space;>&space;0&space;\end{array}" title="\begin{array}{lcl} p(y_i=0 | x_i) &=& p_i + (1-p_i)g(0)\\ p(y_i | x_i) &=& (1-p_i)g(y_i), y_i > 0 \end{array}" /></a>
