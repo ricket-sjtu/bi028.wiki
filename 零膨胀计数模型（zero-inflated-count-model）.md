@@ -32,3 +32,11 @@ p(y_i | x_i) &=& (1-p_i)g(y_i), y_i > 0
 $$
 -->
 <a href="https://www.codecogs.com/eqnedit.php?latex=\begin{array}{lcl}&space;p(y_i=0&space;|&space;x_i)&space;&=&&space;p_i&space;&plus;&space;(1-p_i)g(0)\\&space;p(y_i&space;|&space;x_i)&space;&=&&space;(1-p_i)g(y_i),&space;y_i&space;>&space;0&space;\end{array}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\begin{array}{lcl}&space;p(y_i=0&space;|&space;x_i)&space;&=&&space;p_i&space;&plus;&space;(1-p_i)g(0)\\&space;p(y_i&space;|&space;x_i)&space;&=&&space;(1-p_i)g(y_i),&space;y_i&space;>&space;0&space;\end{array}" title="\begin{array}{lcl} p(y_i=0 | x_i) &=& p_i + (1-p_i)g(0)\\ p(y_i | x_i) &=& (1-p_i)g(y_i), y_i > 0 \end{array}" /></a>
+
+若$p_i$的取值受个体自身协变量的影响，也就是
+$$
+p_i = F(w_i^T \gamma)
+$$
+这里的$F(\cdot)$称为零膨胀连接函数（zero-inflated link function），可以选择用probit或者logit函数：
+- `logit`连接函数：<!--$p_i = \frac{\exp(w_i^T \gamma)}{1+\exp(w_i^T \gamma)}$--> <a href="https://www.codecogs.com/eqnedit.php?latex=p_i&space;=&space;\frac{\exp(w_i^T&space;\gamma)}{1&plus;\exp(w_i^T&space;\gamma)}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p_i&space;=&space;\frac{\exp(w_i^T&space;\gamma)}{1&plus;\exp(w_i^T&space;\gamma)}" title="p_i = \frac{\exp(w_i^T \gamma)}{1+\exp(w_i^T \gamma)}" /></a>
+- `probit`连接函数：<!--$p_i = \Phi(w_i^T \gamma) = \int_0^{w_i^T \gamma} \frac{1}{\sqrt{2 \pi}} \exp(-\mu^2/2) d \mu$--> <a href="https://www.codecogs.com/eqnedit.php?latex=p_i&space;=&space;\Phi(w_i^T&space;\gamma)&space;=&space;\int_0^{w_i^T&space;\gamma}&space;\frac{1}{\sqrt{2&space;\pi}}&space;\exp(-\mu^2/2)&space;d&space;\mu" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p_i&space;=&space;\Phi(w_i^T&space;\gamma)&space;=&space;\int_0^{w_i^T&space;\gamma}&space;\frac{1}{\sqrt{2&space;\pi}}&space;\exp(-\mu^2/2)&space;d&space;\mu" title="p_i = \Phi(w_i^T \gamma) = \int_0^{w_i^T \gamma} \frac{1}{\sqrt{2 \pi}} \exp(-\mu^2/2) d \mu" /></a>
