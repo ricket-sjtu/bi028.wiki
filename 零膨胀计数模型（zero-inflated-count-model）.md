@@ -118,3 +118,6 @@ AIC-corrected         -3.638468 model2 > model1 0.00013713
 BIC-corrected         -2.332709 model2 > model1 0.00983172
 ```
 这里的`p-value`使用`pnorm(z, 0, 1)`计算得到。
+
+> The zero-inflated Poisson model predicting *** from ***, *** and *** was statistically significant (chi-square=**, df=**, p-val=**).
+> The Vuong test suggests that our zero-inflated model is a significant improvement over standard Poisson one. 
