@@ -52,8 +52,15 @@ $$
 - $\hat{d}_{ij}$是$\mathbf{\bar{x}'_iS^{-1}_p}$的第$j$个元素；
 5. 判别$\mathbf{x}$为令$\hat{s}^L_i(\mathbf{x})$最大的$i$。
 
+### 1.2.2 二次判别分析（Quadratic discriminant analysis, QDA）
 
-### 1.2.2 两个总体的贝叶斯判别分析方法
+QDA与LDA相似，也要定义一个二次打分函数（Quadratic score function）:
+$$
+s_i^Q (\mathbf{x}) = -\frac{1}{2}\log{|\mathbf{\Sigma_i}|}-\frac{1}{2}{\mathbf{(x-\mu_i)^T \Sigma_i^{-1}(x - \mu_i)}}+\log{p_i}
+$$
+不同的是，这里$\Sigma_i$的采用估计值$\mathbf{S}_i$替代。
+
+### 1.2.3 两个总体的贝叶斯判别分析方法
 ```
 discriminant.bayes <- function(TrnX1, TrnX2, rate=1, TstX=NULL, var.equal=FALSE) {
   #@TrnX1, TrnX2: data.frame, training set for class 1 and class 2, respectively
