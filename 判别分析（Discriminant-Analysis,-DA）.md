@@ -43,6 +43,16 @@ $$
 - $d_{i0} = -\frac{1}{2}\mathbf{\mu_i^T \Sigma^{-1}\mu_i}$；
 - $d_{ij}$是$\mu_i^T \Sigma^{-1}$的第$j$各元素
 
+#### LDA步骤
+1. 设置先验概率：$p_i = Pr(\pi_i); i=1, 2, \ldots, g$；
+2. 计算每个组的均值：$\mu_i = E(X | \pi_i) = \bar{x}_i, i=1,2, \ldots, g$；
+3. 计算方差-协方差矩阵：$\Sigma = var(X | \pi_i) = \mathbf{S}_p = \frac{\sum_{i=1}^{g}(n_i-1)\mathbf{S}_i}{\sum_{i=1}^{g}(n_i-1)}$；
+4. 估计线性打分函数：$\hat{s}^L_i(\mathbf{x}) = -\frac{1}{2}\mathbf{\bar{x}'_i S^{-1}_p \bar{x}_i +\bar{x}'_i S^{-1}_p x } + \log{\hat{p}_i} = \hat{d}_{i0} + \sum_{j=1}^{p}\hat{d}_{ij}x_j + \log{p}_i$，其中
+- $\hat{d}_{i0} = -\frac{1}{2}\mathbf{\bar{x}'_i S^{-1}_p \bar{x}_i}$；
+- $\hat{d}_{ij}$是$\mathbf{\bar{x}'_iS^{-1}_p}$的第$j$个元素；
+5. 判别$\mathbf{x}$为令$\hat{s}^L_i(\mathbf{x})$最大的$i$。
+
+
 ### 两个总体的贝叶斯判别分析方法
 ```
 discriminant.bayes <- function(TrnX1, TrnX2, rate=1, TstX=NULL, var.equal=FALSE) {
