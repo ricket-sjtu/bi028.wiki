@@ -5,10 +5,43 @@
 - Fisher判别分析方法（Fisher's discriminant analysis, FDA）
 
 ## 贝叶斯判别分析
-- 先验概率：对分析对象的先验知识
-- 通过样本分析得到后验概率分布
-- 通过后验概率分布进行统计推断
+- 先验概率：对分析对象的先验知识：$\pi_i$
+- 通过样本分析得到后验概率分布：$p(\pi_i | x) = \frac{\pi_i f(x|\pi_i)}{\sum_{j=1}^g \pi_j f(x | \pi_j)}$
+- 通过后验概率分布进行统计推断：$\opertorname{argmax}_i p(\pi_i | x)$ (后验概率最大化)
 实际上就是使得平均误判损失（误判概率与误判损失的加权和）ECM达到最小的过程。
+
+## 判别分析的过程
+1. 收集数据
+2. 设置先验概率（prior）:
+- 等配先验（equal prior）：$\hat{\pi}_i = 1/g$；
+- 任意先验（arbitrary prior）：$\sum_i \hat{\pi}_i = 1$
+- 经验先验（estimated prior）：$\hat{\pi}_i = n_i / N$
+3. 使用Bartlett检验确定方差-协方差矩阵（variance-covariance matrix）是否同质（homogeneous）：
+- 如果同质，则采用线性判别分析（linear discriminant analysis, LDA）；
+- 如果异质，则采用二次判别分析（quadratic discriminant analysis, QDA）；
+4. 确定条件概率密度函数的参数，必须满足以下假设：
+- 第$i$组数据具有相同的平均向量$\mu_i$；
+- 第$i$组数据具有相同的方差-协方差矩阵$\Sigma$；
+- 个体的**独立性（independence）**；
+- 数据呈**多元正态分布（multivariate normal distribution）**
+5. 计算**判别函数（discriminant function）**
+6. 使用**交叉验证（cross validation）**估计误分类概率（misclassification probabilities）
+7. 为未知分组样本确定其分组
+
+### 线性判别分析（Linear discriminant analysis, LDA）
+假定在总体$i$中，$X \sim N(\mu_i, \Sigma_p)$多元正态分布：
+$$
+f(x | \pi_i) = \frac{1}{(2\pi)^{p/2} |\Sigma|^{1/2}} \exp \left[ (x-\mu_i)^T \Sigma^{-1} (x-\mu_i)\right]
+$$
+因此分组就是最大化$\pi_i (f(x | \pi_i))$，也可以转化为$\log [\pi_i (f(x | \pi_i))] $。
+
+#### 线性打分函数 （Linear Score Function）
+$$
+s^L_i(\mathbf{X}) = -\frac{1}{2}\mathbf{\mu_i^T \Sigma^{-1}\mu_i + \mu_i^T \Sigma^{-1} x}+ \log \pi_i = d_{i0}+\sum_{j=1}^{p}d_{ij}x_j + \log \pi_i
+$$
+其中
+- $d_{i0} = -\frac{1}{2}\mathbf{\mu_i^T \Sigma^{-1}\mu_i}$；
+- $d_{ij}$是$\mu_i^T \Sigma^{-1}$的第$j$各元素
 
 ### 两个总体的贝叶斯判别分析方法
 ```
