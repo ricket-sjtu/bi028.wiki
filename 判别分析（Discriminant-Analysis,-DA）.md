@@ -1,16 +1,16 @@
-## 判别分析
+## 1. 判别分析
 判别分析是判别个体所属群体的一种统计学方法，常用的判别分析方法主要包括：
 - 基于距离的判别分析方法
 - 基于贝叶斯的判别分析方法
 - Fisher判别分析方法（Fisher's discriminant analysis, FDA）
 
-## 贝叶斯判别分析
+## 1.1 贝叶斯判别分析
 - 先验概率：对分析对象的先验知识：$\pi_i$
 - 通过样本分析得到后验概率分布：$p(\pi_i | x) = \frac{\pi_i f(x|\pi_i)}{\sum_{j=1}^g \pi_j f(x | \pi_j)}$
 - 通过后验概率分布进行统计推断：$\opertorname{argmax}_i p(\pi_i | x)$ (后验概率最大化)
 实际上就是使得平均误判损失（误判概率与误判损失的加权和）ECM达到最小的过程。
 
-## 判别分析的过程
+## 1.2 判别分析的过程
 1. 收集数据
 2. 设置先验概率（prior）:
 - 等配先验（equal prior）：$\hat{\pi}_i = 1/g$；
@@ -28,7 +28,7 @@
 6. 使用**交叉验证（cross validation）**估计误分类概率（misclassification probabilities）
 7. 为未知分组样本确定其分组
 
-### 线性判别分析（Linear discriminant analysis, LDA）
+### 1.2.1 线性判别分析（Linear discriminant analysis, LDA）
 假定在总体$i$中，$X \sim N(\mu_i, \Sigma_p)$多元正态分布：
 $$
 f(x | \pi_i) = \frac{1}{(2\pi)^{p/2} |\Sigma|^{1/2}} \exp \left[ (x-\mu_i)^T \Sigma^{-1} (x-\mu_i)\right]
@@ -53,7 +53,7 @@ $$
 5. 判别$\mathbf{x}$为令$\hat{s}^L_i(\mathbf{x})$最大的$i$。
 
 
-### 两个总体的贝叶斯判别分析方法
+### 1.2.2 两个总体的贝叶斯判别分析方法
 ```
 discriminant.bayes <- function(TrnX1, TrnX2, rate=1, TstX=NULL, var.equal=FALSE) {
   #@TrnX1, TrnX2: data.frame, training set for class 1 and class 2, respectively
@@ -96,7 +96,7 @@ discriminant.bayes(TrnX1, TrnX2, rate=q/p,var.equal=TRUE)
 discriminant.bayes(TrnX1, TrnX2, rate=q/p)
 ```
 
-### 多总体贝叶斯判别分析
+### 1.2.3 多总体贝叶斯判别分析
 ```
 multiclass.discriminant.bayes <- function(TrnX, TrnG, p=rep(1, length(levels(TrnG))), TstX=NULL, var.equal=FALSE) {
   if (!is.factor(TrnG)) {
