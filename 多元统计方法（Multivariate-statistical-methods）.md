@@ -1,0 +1,11 @@
+## 多元统计方法的分类
+- 主成份分析（Principal component analysis, PCA）
+- 因子分析（Factor analysis, FA）
+- 聚类分析（Cluster analysis, CA）
+- 判别分析（Discriminant analysis, DA）
+- 典型判别分析（Canonical discriminant analysis, CDA）
+- 多元方差分析（Multivariate analysis of variance, MANOVA）
+- 典型变量分析（Canonical variates analysis, CVA）
+- 典型相关分析（Canonical correlation analysis, CCA）
+- 排序分析（Ordination analysis, ORDA）
+- 
