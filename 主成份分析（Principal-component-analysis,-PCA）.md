@@ -126,3 +126,4 @@ load<-loadings(x.pr)  #载荷
 plot(load[,1:2])
 text(load[,1],load[,2],adj=c(-0.4,0.3))
 ```
+可以根据`loadings`对变量进行聚类，当然也可以直接在散点图上对变量进行聚类。
