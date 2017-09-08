@@ -176,3 +176,48 @@ $$
 
 
 ### 4.2 最大似然估计法（maximum likelihood estimation method）
+
+#### 4.2.1 MLE的假设
+最大似然估计方法假设数据来自独立采样的样本，符合均值为$\mu$且方差-协方差矩阵符合下面形式的：
+$$
+\Sigma = \mathbf{LL^T +\Psi}
+$$
+的多元正态分布（multivariate normal distribution），其中
+- $\mathbf{L}$是因子载荷矩阵（factor loading matrix）；
+- $\Psi$是特异性方差对角矩阵（diagonal matrix of specific variances）
+
+#### 4.2.2 MLE的目标
+对于具有$n$个输入观察值$\mathbf{X_1},\mathbf{X_2}, \dots, \mathbf{X_n}$的输入矩阵来说，最大似然估计需要做的就是
+- 估计均值$\hat{\mu}$；
+- 估计因子载荷$\hat{\mathbf{L}}$；
+- 估计特异性方差矩阵$\hat{\Psi}$
+
+估计是通过最大化对数似然函数（log-likelihood）实现：
+$$
+\ell(\mathbf{\mu, L, \Psi}) =  - \frac{np}{2}\log{2\pi}- \frac{n}{2}\log{|\mathbf{LL^T + \Psi}|} - \frac{1}{2}\sum_{i=1}^{n}\mathbf{(X_i-\mu)^T(LL^T+\Psi)(X_i-\mu)}
+$$
+
+#### 4.2.3 MLE的问题与解决方案
+- 上面的对数似然函数的优化目标函数没有闭合解，必须通过数值迭代方法进行求解；
+- 数值方法的解非唯一，例如可以通过旋转得到不同的解；
+- 为了保证解的唯一性，可以加入约束：$\mathbf{L'\Psi^{-1}L}$为对角矩阵；
+- 数值解不稳定
+
+#### 4.2.4 拟合优度检验（goodness of fit）
+
+由于以上方法中，模型假设
+$$
+\mathbf{\Sigma = LL^T + \Psi}
+$$
+因此，拟合优度检验引入Bartlett校正的似然比检验统计值（LRT）：
+$$
+X^2 = \left(n-1-\frac{2p+4m-5}{6}\right)\log \frac{|\mathbf{\hat{L}\hat{L}^T}+\mathbf{\hat{\Psi}}|}{|\hat{\mathbf{\Sigma}}|}
+$$
+- $n-1-\frac{2p+4m-5}{6}$称为Bartlett校正常数（Bartlett-corrected constant）；
+- 分子$|\mathbf{\hat{L}\hat{L}^T}+\mathbf{\hat{\Psi}}|$对应的是上面模型的似然值，这里$|\cdot|$是行列式；
+- 分母$|\hat{\mathbf{\Sigma}}|$对应的无模型的似然值$\hat{\mathbf{\Sigma}} = \frac{n-1}{n}\mathbf{S}$，$S$是样本方差-协方差矩阵；
+- 当零假设成立时，$\mathbf{X}^2 \sim \chi^2_{\frac{(p-m)^2-p-m}{2}}$
+- 如果模型拟合得很好，则$\mathbf{X}^2$值会很小；反之，$\mathbf{X}^2$值会很大
+> If $p<0.05$, we conclude that the relationships among the variables is not adequately described by the factor model. This suggests that we do not have the correct model.
+> The only real remedy that we can apply is to increase the number $m$, number of factors, until an adequate fit is achieved.
+> However, $m$ must satisfy $p(m+1) < p(p+1)/2$. 
