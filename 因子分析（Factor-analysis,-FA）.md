@@ -219,5 +219,7 @@ $$
 - 当零假设成立时，$\mathbf{X}^2 \sim \chi^2_{\frac{(p-m)^2-p-m}{2}}$
 - 如果模型拟合得很好，则$\mathbf{X}^2$值会很小；反之，$\mathbf{X}^2$值会很大
 > If $p<0.05$, we conclude that the relationships among the variables is not adequately described by the factor model. This suggests that we do not have the correct model.
+
 > The only real remedy that we can apply is to increase the number $m$, number of factors, until an adequate fit is achieved.
+
 > However, $m$ must satisfy $p(m+1) < p(p+1)/2$. 
