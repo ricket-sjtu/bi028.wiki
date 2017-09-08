@@ -223,3 +223,68 @@ $$
 > The only real remedy that we can apply is to increase the number $m$, number of factors, until an adequate fit is achieved.
 
 > However, $m$ must satisfy $p(m+1) < p(p+1)/2$. 
+
+
+## 5. 因子旋转（factor rotation）
+
+由于因子载荷矩阵$\mathbf{L}$反映的是变量与公共因子（common factors）之间的关系，因此出于模型理解（interpretation）的需要，我们希望在$\mathbf{L}$的每一行上都是稀疏的，但是情况往往并非如此。
+
+由于因子模型$\mathbf{X = \mu + LF + \epsilon}$中，包含均值（mean vector）$\mu$，因子载荷矩阵（factor loading matrix）$\mathbf{L}$，公共因子（common factors）$\mathbf{F}$，以及特异性因子（specific factors）$\epsilon$。
+
+对于这个模型，必然存在另一个旋转模型$\mathbf{X = \mu + L*F* + \epsilon}$，其中$\mathbf{L* = LT}, \mathbf{F* = T^T F}$，且$\mathbf{T}$为正交矩阵满足$\mathbf{T^T T = T T^T = I}$。因此，我们的目标就是确定一个正交矩阵$\mathbf{T}$，使产生的模型容易被理解。
+
+### 5.1 Varimax因子旋转
+
+Varimax旋转是最常用的因子旋转方法之一：
+1. 计算标准化载荷：$\tilde{l}^*_{ij}= \hat{l}^*_{ij}/\hat{h}_i$
+2. 选择旋转矩阵$\mathbf{T}$，使得下面的目标函数最大化：
+$$
+V = \frac{1}{p}\sum_{j=1}^{m}\left\{\sum_{i=1}^{p}(\tilde{l}^*_{ij})^4 - \frac{1}{p}\left(\sum_{i=1}^{p}(\tilde{l}^*_{ij})^2 \right)^2 \right\}
+$$
+这其实就是所有因子的标准化载荷（standardized loading）的样本方差的期望值。
+
+## 6. 因子分值（factor scores）的计算
+
+因子分值的计算与PCA中主成份分值的计算类似。对于因子模型：
+$$
+\mathbf{Y_i = \mu + Lf_i + \epsilon_i}; i = 1,2,\dots, n,
+$$
+计算因子分值，也就是为每个观察样本估计
+$$
+\mathbf{f_1, f_2, \dots, f_n}
+$$
+
+### 6.1 计算方法
+常用的计算方法主要有三种：
+- 最小二乘法（ordinary least squares）；
+- 加权最小二乘法（weighted least squares）；
+- 回归法（regression）
+
+### 6.2 最小二乘法（OLS）
+- 最小化残差平方和：
+$$
+\sum_{j=1}^{p}\epsilon^2_{ij} = \sum_{j=1}^{p}(y_{ij}-\mu_j-l_{j1}f_1 - l_{j2}f_2 - \dots - l_{jm}f_m)^2 = (\mathbf{Y_i - \mu - Lf_i})^T (\mathbf{Y_i - \mu - Lf_i})
+$$
+- 最小二乘法的理论解为：
+$$
+\mathbf{\hat{f}_i = (L^T L)^{-1}L^T(Y_i-\mu)}
+$$
+- 实际解为：
+$$
+\mathbf{\hat{f}_i = \left(\hat{L}^T \hat{L}\right)^{-1}\hat{L}^T (Y_i-\bar{y})} =  \left(\begin{array}{c} \frac{1}{\sqrt{\hat{\lambda}_1}}\mathbf{\hat{e}_1^T(Y_i-\bar{y})}\\  \frac{1}{\sqrt{\hat{\lambda}_2}}\mathbf{\hat{e}_2^T(Y_i-\bar{y})}\\ \vdots \\  \frac{1}{\sqrt{\hat{\lambda}_m}}\mathbf{\hat{e}_m^T(Y_i-\bar{y})}\end{array}\right)
+$$
+这里$\hat{\lambda}_i}, \hat{e}_i, i=1,\dots,m$为前$m$个特征值和特征向量。
+
+### 6.3 加权最小二乘法（WLS）
+- WLS与OLS的区别是在目标函数中加入了特异性方差的倒数作为权重：
+$$
+\sum_{j=1}^{p}\frac{\epsilon^2_{ij}}{\Psi_j} = \sum_{j=1}^{p}\frac{(y_{ij}-\mu_j - l_{j1}f_1 - l_{j2}f_2 -\dots - l_{jm}f_m)^2}{\Psi} = \mathbf{(Y_i-\mu-Lf_i)^T \Psi^{-1}(Y_i-\mu-Lf_i)}
+$$
+- 理论解：
+$$
+\mathbf{\hat{f}_i = (L^T \Psi^{-1}L)^{-1}L^T \Psi^{-1}(Y_i-\mu)}
+$$
+- 实际解：
+$$
+\mathbf{\hat{f}_i = (\hat{L}^T \hat{\Psi}^{-1}\hat{L})^{-1}\hat{L}^T \hat{\Psi}^{-1}(Y_i-\bar{y})}
+$$
