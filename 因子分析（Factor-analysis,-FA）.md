@@ -81,19 +81,20 @@ $$
 ## 4. 因子分析方法
 
 ### 4.1 主成份法（principal component method）
-- 输入矩阵$\mathbf{X} \in \mathbb{R}^{m \times p}$，其中每个分量$X_i = \left(\begin{array}{c}X_{i1}\\ X_{i2}\\ \vdots \\ X_{ip}\end{array}\right)$
-- 定义方差-协方差矩阵：$\textbf{S} = \frac{1}{n-1}\sum_{i=1}^{n}\mathbf{(X_i - \bar{x})(X_i - \bar{x})^T}$
-- 计算方差-协方差矩阵的特征值（$\hat{\lambda}_1, \hat{\lambda}_2, \dots, \hat{\lambda}_p$）和特征向量（$\hat{\mathbf{e}}_1, \hat{\mathbf{e}}_2, \dots, \hat{\mathbf{e}}_p$）
-- 方差-协方差矩阵的谱分解（spectral decomposition）
+1. 输入矩阵$\mathbf{X} \in \mathbb{R}^{m \times p}$，其中每个分量$X_i = \left(\begin{array}{c}X_{i1}\\ X_{i2}\\ \vdots \\ X_{ip}\end{array}\right)$
+2. 定义方差-协方差矩阵：$\textbf{S} = \frac{1}{n-1}\sum_{i=1}^{n}\mathbf{(X_i - \bar{x})(X_i - \bar{x})^T}$
+3. 计算方差-协方差矩阵的特征值（$\hat{\lambda}_1, \hat{\lambda}_2, \dots, \hat{\lambda}_p$）和特征向量（$\hat{\mathbf{e}}_1, \hat{\mathbf{e}}_2, \dots, \hat{\mathbf{e}}_p$）
+4. 方差-协方差矩阵的谱分解（spectral decomposition）
 $$
 \Sigma = \sum_{i=1}^{p}\lambda_i \mathbf{e_ie_i^T} \cong \sum_{i=1}^{m}\lambda_i \mathbf{e_ie_i^T} = \left(\begin{array}{cccc}\sqrt{\lambda_1}\mathbf{e_1} & \sqrt{\lambda_2}\mathbf{e_2} &  \dots &  \sqrt{\lambda_m}\mathbf{e_m}\end{array}\right)  \left(\begin{array}{c}\sqrt{\lambda_1}\mathbf{e_1^T}\\ \sqrt{\lambda_2}\mathbf{e_2^T}\\ \vdots\\ \sqrt{\lambda_m}\mathbf{e_m^T}\end{array}\right) = \mathbf{LL^T}
 $$
 也就是将特征分解从$p$维压缩到$m$维，其余$p-m$维被忽略
-- 因子载荷（factor loading）就可以这样估计：$\hat{l}_{ij} = \hat{e}_{ji}\sqrt{\hat{\lambda}_j}$
-- 相应的，特异性方差这样计算：$\mathbf{\Psi} = \Sigma - \mathbf{LL^T}$，其中$\mathbf{\Psi}$的对角线元素就代表了特异性方差：
+5. 因子载荷（factor loading）就可以这样估计：$\hat{l}_{ij} = \hat{e}_{ji}\sqrt{\hat{\lambda}_j}$
+6. 相应的，特异性方差这样计算：$\mathbf{\Psi} = \Sigma - \mathbf{LL^T}$，其中$\mathbf{\Psi}$的对角线元素就代表了特异性方差：
 $$
-\Psi_i = s_i^2 - \sum_{j=1}^m l_{ij}^2 = s_i^2 - \sum_{j=1}^m \lambda_i \hat{e}_{ji}^2
+\hat{\Psi}_i = s_i^2 - \sum_{j=1}^m l_{ij}^2 = s_i^2 - \sum_{j=1}^m \lambda_i \hat{e}_{ji}^2
 $$
+7. 其中$\sum_{j=1}^m l_{ij}^2$定义为__第$i$个变量的共同度（communality）__
 
 
 ### 4.2 最大似然估计法（maximum likelihood estimation method）
