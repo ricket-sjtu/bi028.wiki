@@ -92,9 +92,9 @@ $$
 5. 因子载荷（factor loading）就可以这样估计：$\hat{l}_{ij} = \hat{e}_{ji}\sqrt{\hat{\lambda}_j}$
 6. 相应的，特异性方差这样计算：$\mathbf{\Psi} = \Sigma - \mathbf{LL^T}$，其中$\mathbf{\Psi}$的对角线元素就代表了特异性方差：
 $$
-\hat{\Psi}_i = s_i^2 - \sum_{j=1}^m l_{ij}^2 = s_i^2 - \sum_{j=1}^m \lambda_i \hat{e}_{ji}^2
+\hat{\Psi}_i = s_i^2 - \sum_{j=1}^m \hat{l}_{ij}^2 = s_i^2 - \sum_{j=1}^m \lambda_i \hat{e}_{ji}^2
 $$
-7. 其中$\sum_{j=1}^m l_{ij}^2$定义为__第$i$个变量的共同度（communality）__
+7. 其中$\hat{h}_i^2 = \sum_{j=1}^m \hat{l}_{ij}^2$定义为**第$i$个变量的共同度（communality）**
 
 
 ### 4.2 最大似然估计法（maximum likelihood estimation method）
