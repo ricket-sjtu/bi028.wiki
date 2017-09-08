@@ -288,3 +288,21 @@ $$
 $$
 \mathbf{\hat{f}_i = (\hat{L}^T \hat{\Psi}^{-1}\hat{L})^{-1}\hat{L}^T \hat{\Psi}^{-1}(Y_i-\bar{y})}
 $$
+
+### 6.4 回归法（Regression method）
+- 如果因子分析的因子载荷矩阵是通过最大似然估计得到的，那么应该采用回归法计算因子得分；
+- 联合概率分布：
+$$
+\left(\begin{array}{c}
+\mathbf{Y_i} \\
+\mathbf{f_i}
+\end{array}\right) \sim N \left[\left(
+\begin{array}{c}
+\mathbf{\mu} \\
+ 0 
+\end{array}\right), \left(
+\begin{array}{cc}
+\mathbf{LL^T+\Psi} & \mathbf{L} \\
+\mathbf{L^T} & \mathbf{I}
+\end{array}\right)\right]
+$$
