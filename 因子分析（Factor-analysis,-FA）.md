@@ -306,3 +306,19 @@ $$
 \mathbf{L^T} & \mathbf{I}
 \end{array}\right)\right]
 $$
+- 给定数据$\mathbf{Y_i}$的公共因子得分$\mathbf{f}_i$的条件期望为：
+$$
+E(\mathbf{f_i | Y_i}) = \mathbf{L^T(LL^T+\Psi)^{-1}(Y_i-\mu)}
+$$
+- 其估计值$\mathbf{\hat{f}_i$可写成：
+$$
+\mathbf{\hat{f}_i = \hat{L}^T \left(\hat{L}\hat{L}^T + \hat{\Psi}\right)^{-1}(Y_i-\bar{y})}
+$$
+
+## 7. 总结
+1. 因子载荷矩阵的意义是什么？
+2. 如何用主成份法或最大似然法估计因子载荷矩阵和特异性方差？
+3. 共同度（communality）是如何反映因子模型的充分性的？
+4. 如何用似然比检验（LRT）评价因子模型的拟合优度？
+5. 因子旋转能够增加因子模型的实际意义，常用的因子旋转方法为Varimax。
+6. 因子得分的计算方法有哪些？分别适用于哪些特殊场景？
