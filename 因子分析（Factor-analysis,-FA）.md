@@ -78,7 +78,80 @@ $$
 \end{array}\right)
 $$
 
+### 3.4 因子分析前的假设检验
+在对数据进行因子分析前，必须进行KMO检验和Bartlett检验：
+- KMO检验统计值大于0.5；
+- Bartlett检验的P值小于0.05
+才能进行因子分析。
+
+#### KMO检验
+KMO（Kaiser-Meyer-Olkin)检验统计量是用于比较变量间简单相关系数（simple correlation）和偏相关系数（partial correlation）的指标:
+- 当所有变量间的简单相关系数平方和远远大于偏相关系数平方和时，KMO值接近1，意味着变量间的相关性越强，原有变量越适合进行因子分析；
+- 当所有变量间的简单相关系数平方和接近0时，KMO值接近0，意味着变量间的相关性越弱，原有变量越不适合作因子分析。
+> KMO > 0.9：非常适合；KMO>0.8：适合；KMO>0.7：一般；KMO>0.6：不太适合；KMO<0.5：极不适合。
+```
+library(MASS)
+kmo <- function( data ){
+  X <- cor(as.matrix(data))
+  iX <- ginv(X)
+  S2 <- diag(diag((iX^-1)))
+  AIS <- S2%*%iX%*%S2                      # anti-image covariance matrix
+  IS <- X+AIS-2*S2                         # image covariance matrix
+  Dai <- sqrt(diag(diag(AIS)))
+  IR <- ginv(Dai)%*%IS%*%ginv(Dai)         # image correlation matrix
+  AIR <- ginv(Dai)%*%AIS%*%ginv(Dai)       # anti-image correlation matrix
+  a <- apply((AIR - diag(diag(AIR)))^2, 2, sum)
+  AA <- sum(a)
+  b <- apply((X - diag(nrow(X)))^2, 2, sum)
+  BB <- sum(b)
+  MSA <- b/(b+a)                        # indiv. measures of sampling adequacy
+
+  AIR <- AIR-diag(nrow(AIR))+diag(MSA)  # Examine the anti-image of the
+                                        # correlation matrix. That is the
+                                        # negative of the partial correlations,
+                                        # partialling out all other variables.
+
+  kmo <- BB/(AA+BB)                     # overall KMO statistic
+
+  # Reporting the conclusion
+    if (kmo >= 0.00 && kmo < 0.50){
+      test <- 'The KMO test yields a degree of common variance
+unacceptable for FA.'
+    } else if (kmo >= 0.50 && kmo < 0.60){
+      test <- 'The KMO test yields a degree of common variance miserable.'
+    } else if (kmo >= 0.60 && kmo < 0.70){
+      test <- 'The KMO test yields a degree of common variance mediocre.'
+    } else if (kmo >= 0.70 && kmo < 0.80){
+      test <- 'The KMO test yields a degree of common variance middling.'
+    } else if (kmo >= 0.80 && kmo < 0.90){
+      test <- 'The KMO test yields a degree of common variance meritorious.'
+    } else {
+      test <- 'The KMO test yields a degree of common variance marvelous.'
+    }
+
+    ans <- list(  overall = kmo,
+                  report = test,
+                  individual = MSA,
+                  AIS = AIS,
+                  AIR = AIR )
+    return(ans)
+
+}    # end of kmo()
+```
+
+#### Bartlett检验
+Bartlett检验的统计值是通过计算相关系数矩阵的行列式（determinant）得到的。如果统计值很大，则对应$p-val$小于0.05，则认为该矩阵不可能是单位矩阵，也就是说变量之间存在相关性，适合进行因子分析；反之，则表明该矩阵接近单位矩阵，变量之间不存在相关性，不适合进行因子分析。
+```
+psych::cortest.bartlett(data)
+```
+
 ## 4. 因子分析方法
+
+#### 如何确定因子数目
+确定因子数目必须遵循下列几个原则：
+1. 累积比例（累积解释的方差）至少为80%；
+2. 最小的特征值不小于1；
+3. 碎石图（scree plot）中的拐点
 
 ### 4.1 主成份法（principal component method）
 1. 输入矩阵$\mathbf{X} \in \mathbb{R}^{n \times p}$，其中每个分量$X_i = \left(\begin{array}{c}X_{i1}\\ X_{i2}\\ \vdots \\ X_{ip}\end{array}\right), i=1,2,\ldots, n$
@@ -95,6 +168,11 @@ $$
 \hat{\Psi}_i = s_i^2 - \sum_{j=1}^m \hat{l}_{ij}^2 = s_i^2 - \sum_{j=1}^m \lambda_i \hat{e}_{ji}^2
 $$
 7. 其中$\hat{h}_i^2 = \sum_{j=1}^m \hat{l}_{ij}^2$定义为**第$i$个变量的共同度（communality，数值上相当于多重线性回归的$R^2$，也就是变量的方差有多大比例能被几个因子所解释）**
+
+#### 总结
+
+1. 因子载荷矩阵（factor loading matrix）的每一行的平方和是对应变量的共同度（communality），反映的是该变量对公共因子（common factor）的依赖程度，数值越大，表明变量对因子的依赖程度越高；相应的，特异性因子（特异性方差）也就越小
+2. 因子载荷矩阵（factor loading matrix）的每一列的平方和反映的是对应因子对变量的贡献率，值越大则贡献率越高
 
 
 ### 4.2 最大似然估计法（maximum likelihood estimation method）
