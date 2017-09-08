@@ -94,7 +94,7 @@ $$
 $$
 \hat{\Psi}_i = s_i^2 - \sum_{j=1}^m \hat{l}_{ij}^2 = s_i^2 - \sum_{j=1}^m \lambda_i \hat{e}_{ji}^2
 $$
-7. 其中$\hat{h}_i^2 = \sum_{j=1}^m \hat{l}_{ij}^2$定义为**第$i$个变量的共同度（communality）**
+7. 其中$\hat{h}_i^2 = \sum_{j=1}^m \hat{l}_{ij}^2$定义为**第$i$个变量的共同度（communality，数值上相当于多重线性回归的$R^2$，也就是变量的方差有多大比例能被几个因子所解释）**
 
 
 ### 4.2 最大似然估计法（maximum likelihood estimation method）
