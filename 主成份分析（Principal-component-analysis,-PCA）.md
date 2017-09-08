@@ -83,8 +83,9 @@ X4 -0.507  0.368  0.744 -0.232
 #### PCA结果的绘图表示
 ```
 # 碎石图screeplot
-screeplot(test.pr,type="lines")
-# 散点图，只绘出前两个主成份，以及变量对应的坐标
+screeplot(test.pr) # 贡献率默认用barplot表示
+screeplot(test.pr,type="lines")  # 贡献率的线型表示
+# 散点图，只绘出前两个主成份，以及变量对应的向量
 biplot(test.pr)
 ```
 
