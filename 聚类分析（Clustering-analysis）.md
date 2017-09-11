@@ -11,6 +11,7 @@
 
 #### 划分的方法（Partitioning-based clustering）
 - K-均值聚类（K-Means clustering）：`stats::kmeans()`
+- 自组织映射（Self-organized mapping, SOM）：
 - PAM（Partitioning Around Medoids）：`cluster::pam()`
 - Clustering of large data set（clara）：`cluster::clara()`
 - 模糊聚类（fuzzy clusteirng）：`cluster::fanny()`
@@ -21,6 +22,9 @@
 ## 2. 聚类结果的评价
 
 ### 2.1 内部评价标准
+- Silhouette指数（Silhouette width）
+- Dunn指数（Dunn's index）
+- FOM测量（）
 
 ### 2.2 外部评价标准
 
