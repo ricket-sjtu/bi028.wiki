@@ -6,7 +6,7 @@
 - 标准化欧氏距离（Standardized Euclidean distance）：对数据进行标准化处理后再计算欧氏距离。所谓标准化处理，就是减去均值，再除以标准差。
 - 曼哈顿距离（Manhattan distance）：也称为city-block distance
 - 切比雪夫距离（Chebyshev distance）
-- 闵科夫斯基距离（Minkovski distance）：是欧氏空间距离计算的一般距离计算公式（$d = \sqrt_n{\sum_i | x_i - y_i |^n}$）
+- 闵科夫斯基距离（Minkovski distance）：是欧氏空间距离计算的一般距离计算公式（$d = \sqrt{n}{\sum_i | x_i - y_i |^n}$）
 - 马氏距离（Mahalanobis distance）：`stats::mahalanobis()`
 - 汉明距离（Hamming distance）
 - 夹角余弦距离（Cosine distance）
