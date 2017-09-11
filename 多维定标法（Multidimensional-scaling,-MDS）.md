@@ -18,16 +18,42 @@
 等，然后我们可以用MDS将这些点在低维空间如二维、三维空间中展现（representation）出来。从某种意义来说，PCA也算是一种特殊的MDS。
 
 ### 1.1 什么是度量型的（metric）MDS？
-
+也成为经典（classical）MDS，这是根据各点的欧氏距离，在低维空间中确定各点座标，同时尽量保持距离不变的一种手段。
 
 #### R程序
 - `MASS::cmdscale()`
 - `vegan::monoMDS()`
+```
+library(ggplot2)
+library(HSAUR2)
+data(watervoles)
+voles.mds <- cmdscale(watervoles, k=13, eig=T)
+sum(voles.mds$eig[1:2]^2)/sum(voles.mds$eig^2)
+points <- data.frame(voles.mds$points[,1:2])
+ggplot(points, aes(x=points[,1], y=points[,2], label=colnames(watervoles))) +
+   geom_point(shape=16, size=3, colour="red") +
+   geom_text(hjust=-.1, vjust=.5, alpha=.5)
+```
 
 ### 1.2 什么是非度量型（nonmetric）MDS？
-
+所谓非度量（non-metric），也就是指不考虑实际的距离数值，而是考虑距离的排序，所以非度量的方法，也称为排序方法（ordination method）
 
 #### R程序
 - `MASS::isoMDS()`
 - `MASS::sammon()`
 - `vegan::metaMDS()`
+
+```
+library(MASS)
+library(HSAUR2)
+data(voting)
+voting.mds = isoMDS(voting)
+x = voting.mds$points[,1]
+y = voting.mds$points[,2]
+ggplot(data.frame(x,y), aes(x, y, label = colnames(voting)))
+   geom_point(shape=16,size=3,colour='red') +
+   geom_text(hjust=-0.1,vjust=0.5,alpha=0.5)
+voting.sh <- Shepard(as.dist(voting), voting.mds$points)
+plot(voting.sh, pch=16, cex=.6)
+lines(voting.sh$x, voting.sh$yf, type='s', col='red')
+```
