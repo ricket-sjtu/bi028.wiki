@@ -10,7 +10,7 @@
 1. 间接排序法（indirect ordination analysis）：在特定的梯度（环境轴）上探讨物种的变化情况。
 - 主成份分析（principal component analysis, PCA）
 - 对应分析（correspondence analysis, CA）
-- 去趋势对应分析（detrended correspondence analysis, DCA）
+- 去趋势对应分析（detrended correspondence analysis, DCA）：`vegan::decorana()`
 - 非度量多维缩放分析（nonmetric multidimensional scaling analysis, NMDS）
 
 2. 直接排序法（direct ordination analysis）：寻求潜在的（latent）或间接的环境因子来探讨物种数据的变化。
@@ -20,5 +20,14 @@
 - 协惯量分析（co-inertia analysis, CoIA）
 
 其中PCA和RDA是基于线性模型（linear model）的，而CA、DCA、CCA、DCCA是基于单峰（unimodal）模型。
+
+#### 如何选择用单峰模型还是线性模型？
+
+##### (1) 用DCA（`vegan::decorana()`）先对数据（`site-species`）进行分析；
+##### (2) 查看结果中的“Axis lengths”的第一轴`DCA1`的值，根据该值判断该采用线性模型还是单峰模型：
+  * 如果大于4.0，就应该选单峰模型；
+  * 如果3.0-4.0之间，选线性模型或者单峰模型均可；
+  * 如果小于3.0, 线性模型的结果要好于单峰模型
+
 
 3. 
