@@ -76,3 +76,12 @@ $$
 d_{\chi^2}(j, j') = \sum_{i=1}^I \frac{1}{f_{i \cdot}}\left(\frac{f_{ij}}{f_{\cdot j}} - \frac{f_{ij'}}{f_{\cdot j'}}\right)^2 ;
 d_{\chi^2}(j, G_J) = \sum_{i=1}^I \frac{1}{f_{i \cdot}}\left(\frac{f_{ij}}{f_{\cdot j}} - f_{i \cdot}\right)^2
 $$
+其中$G_I$和$G_J$分别为行平均（row mean profile）和列平均（column mean profile）。
+
+如果$V_1$和$V_2$独立，则
+- $\frac{f_{ij}}{f_{i \cdot}} = f_{\cdot j} \forall i, j$
+  * the profiles are the same as the mean profile;
+  * the profiles $N_I$ just become a single point, $G_I$, thus the cloud of the points has $\text{inertia}=0$
+
+
+#### (3) 
