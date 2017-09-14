@@ -120,5 +120,15 @@ $$
 
 #### (6) 分析第$s$轴（axis）解释惯量的百分比：
 $$
-\frac{\text{Projected inertia of } N_I \text{on } u_s}{\text{Total inertia of } N_I} = \frac{\sum_{i=1}^I f_{i\cdot} (OH_i^s)^2}{\sum_{i=1}^I f_{i\cdot} (OM_i)^2} = \frac{\lambda_s}{\sum_{k=1}^K \lambda_k}
-$$ 
+\frac{\text{Projected inertia of } N_I \text{ on } u_s}{\text{Total inertia of } N_I} = \frac{\sum_{i=1}^I f_{i\cdot} (OH_i^s)^2}{\sum_{i=1}^I f_{i\cdot} (OM_i)^2} = \frac{\lambda_s}{\sum_{k=1}^K \lambda_k}
+$$
+这里是一个例子：
+
+|  | Inertia | Inertia (%) |
+| === | === | === |
+| F1 | 0.0833 | 54.75 | 
+| F2 | 0.0374 | 24.60 |
+| F3 | 0.0217 | 14.23 |
+| F4 | 0.0079 | 5.18 |
+| F5 | 0.0009 | 1.25 |
+| Sum | 0.1522 | 100 | 
