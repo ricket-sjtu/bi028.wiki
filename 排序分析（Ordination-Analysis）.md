@@ -159,9 +159,9 @@ $$
 
 #### (8) 结果的进一步理解
 $$
-\frac{\text{projected inertia of } M_i \text{ on } u_s}{\text{total inertia of } M_i} = \frac{f_{i\cdot} (OH_i^s)^2}{f_{i\cdot} (OM_i)^2} = \cos^2(\widevec{OM_i}, u_s)
+\frac{\text{projected inertia of } M_i \text{ on } u_s}{\text{total inertia of } M_i} = \frac{f_{i\cdot} (OH_i^s)^2}{f_{i\cdot} (OM_i)^2} = \cos^2(\overrightarrow{OM_i}, u_s)
 $$
-- $\widevec{OM_i}$：从坐标原点$O$指向点$M_i$的向量
+- $\overrightarrow{OM_i}$：从坐标原点$O$指向点$M_i$的向量
 - $OH_i^s$：$M_i$投影到第$s$轴的点$H_i$到坐标原点的距离
 - $\cos(\cdot, \cdot)$：两个向量夹角的余弦（cosine）
 
