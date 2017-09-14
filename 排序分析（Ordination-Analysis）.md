@@ -131,4 +131,44 @@ dim 3 0.007301114               11.76436                          89.93912
 dim 4 0.006243913               10.06088                         100.00000
 ```
 - 第一维能表示大约$57\%$的独立性偏离；
-- 可以看到，偏离独立性假设的量也就是惯量可以被前面两维有效捕获（$78\%$）。
+- 可以看到，偏离独立性假设的量也就是惯量可以被前面两维有效捕获（$78\%$）；
+- 特征值从大到小排列，绘出对应的类似碎石图（screeplot），可用于选择需要保留的轴的数目；
+- 在CA中，特征值也就是惯量的值在0-1范围内；这跟PCA有很大的不同，在PCA中，$\lambda \ge 1$；
+- 当存在某个特征值为1，说明存在明显的结构，也就是列联表表现为分块矩阵（block），也就是说，行变量的某些类仅与列变量的某些类相关；
+
+#### (7) 
+
+#### 实例代码
+```
+library(FactoMineR)
+data(children)
+ca.children <- CA(children, row.sup=15:18, col.sup=6:8)
+summary(ca.children)
+chi2 <- sum(ca.children$eig[,1]) * sum(children[1:14,1:5], na.rm=TRUE) # \chi^2 = \phi * n, n=#obs
+pval <- 1 - pchisq(chi2, df=(14-1)*(5-1)) # chi^2 dist with df=(nrow-1)(ncol-1) for contingency table
+cat("The row variable has 14 categories, while the column variable has 5 categories; \n>and the deviation from the indpependence is chi^2=", chi2, "\n>and the corresponding p-value=", pval, " with df=52\n")
+ellipseCA(ca.children, 
+          ellipse="col", # show column ellipse
+          col.col.ell=c(rep("blue",2),rep("transparent",3)), # set color for ellipses
+          invisible=c("row.sup","col.sup") # set some variables invisible
+)
+```
+另外一个自己构建的实例：
+```
+test <- data.frame(matrix(c(10,0,0,0,9,1,0,3,7), nrow=3, byrow=T), 
+                 row.names=c("Sweet", "Sour", "Bitter"))
+colnames(test) <- c("Perc.sweet", "Perc.sour", "Perc.bitter")
+ca.test <- CA(test)
+```
+这就是一个分块的例子，我们可以将sour与bitter的联系加强：
+```
+test <- data.frame(matrix(c(10,0,0,0,7,3,0,4,6), nrow=3, byrow=T), 
+                 row.names=c("Sweet", "Sour", "Bitter"))
+colnames(test) <- c("Perc.sweet", "Perc.sour", "Perc.bitter")
+ca.test <- CA(test)
+```
+观察一下点图在Dim1和Dim2发生了什么变化？
+我们可以看到
+- 在第一维，可以很容易将sweet与其他sour、bitter分开，因为其eigenvalue是1；
+- 在第二维，可以将sour和bitter分开，当两者联系加强后，两者在第二维的距离变近，导致判别能力变弱，对应的eigenvalue也减小；
+- 如果两个变量具有非常强的相关性，则总的inertia会接近保留轴axes的数量`n.axes`。
