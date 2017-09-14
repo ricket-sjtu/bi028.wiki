@@ -56,6 +56,7 @@
 ### 1. PCA
 
 ### 2. CA
+
 #### (1) 将数据处理成列联表
 CA常用于处理一组个体（individuals），多个分类变量的情况，这样我们可以构建列联表，例如对于分类变量$V_1$（类别数为$I$）和变量$V_2$（类别数为$J$），我们可以构建$I \times J$的列联表，这里每个元素$f_{ij}$分别代表对应分类$(i, j)$的频率：
 $$
@@ -85,4 +86,12 @@ $$
 - $\frac{f_{ij}}{f_{\cdot j}} = f_{i \cdot}\\; \forall i, j$
   * the profiles are the same as the column mean profile;
   * the profiles $N_J$ just become a single point, $G_J$, thus the cloud of the points has $\text{inertia}=0$
-#### (3) 
+
+#### (3) 计算数据与独立性假设之间的偏差
+$$
+\begin{array}{lcl}
+\text{Inertia}(N_I, G_I) & = & \sum_{i=1}^I \text{Inertia}(i, G_I)\\\\
+& = & \sum_{i=1}^I f_{i\cdot} d_{\chi^2}(i, G_I)\\\\
+& = & \sum_{j=1}^J \frac{f_{i \cdot}}{f_{\cdot j}}\left(\frac{f_{ij}}{f_{i\cdot}} - f_{\cdot j}\right)^2
+\end{array}
+$$
