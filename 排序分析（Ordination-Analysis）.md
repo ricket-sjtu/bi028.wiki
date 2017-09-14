@@ -94,6 +94,7 @@ $$
 & = & \sum_{i=1}^I f_{i\cdot} d_{\chi^2}(i, G_I)\\\\
 & = & \sum_{i=1}^I \left( f_{i \cdot} \sum_{j=1}^J \frac{1}{f_{\cdot j}}\left(\frac{f_{ij}}{f_{i\cdot}} - f_{\cdot j}\right)^2 \right)\\\\
 & = & \sum_{i=1}^I \sum_{j=1}^J \frac{(f_{ij} - f_{i\cdot} f_{\cdot j})^2}{f_{i\cdot} f_{\cdot j}}\\\\
-& = & \frac{chi^2}{n} = \phi
+& = & \frac{\chi^2}{n} = \phi^2
 \end{array}
 $$
+这里$\phi^2$可以反映两个变量的关联强度（link strength）。
