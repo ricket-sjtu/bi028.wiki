@@ -61,6 +61,6 @@ $$
 f = \left[\begin{array}{cccc}
 f_{11} & f_{12} & \dots & f_{1J}\\
 \vdots & \vdots & \ddots & \vdots\\
-f_{I1} & f_{I2} & \dots & f_{IJ} 
+f_{I1} & f_{I2} & \dots & f_{IJ}\\
 \end{array}\right]
 $$
