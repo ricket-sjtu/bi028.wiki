@@ -92,6 +92,6 @@ $$
 \begin{array}{lcl}
 \text{Inertia}(N_I, G_I) & = & \sum_{i=1}^I \text{Inertia}(i, G_I)\\\\
 & = & \sum_{i=1}^I f_{i\cdot} d_{\chi^2}(i, G_I)\\\\
-& = & \sum_{j=1}^J \frac{f_{i \cdot}}{f_{\cdot j}}\left(\frac{f_{ij}}{f_{i\cdot}} - f_{\cdot j}\right)^2
+& = & \sum_{i=1}^I f_{i \cdot} \sum_{j=1}^J \frac{1}{f_{\cdot j}}\left(\frac{f_{ij}}{f_{i\cdot}} - f_{\cdot j}\right)^2
 \end{array}
 $$
