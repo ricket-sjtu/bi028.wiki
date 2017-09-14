@@ -99,4 +99,12 @@ $$
 $$
 - 这里$\phi^2$可以反映两个变量的关联强度（link strength）；
 - 这样惯量（$\text{Inertia}$）的计算就转化为偏离独立假设的分值（$\chi^2$）；
-- 同样的，$\text{Inertia}(N_J, G_J) = \text{Inertia}(N_I, G_I) = \phi^2$，这称为对偶（duality）。
+- 同样的，$\text{Inertia}(N_J, G_J) = \text{Inertia}(N_I, G_I) = \phi^2$，这称为对偶（duality）；
+- 因此，我们可以说，在CA中，行和列是对称的（Symmetric）。
+
+#### （4）采用因子分析对$N_I$的惯量进行分解，以最大化惯量为原则，将其投影到正交轴上
+
+这个过程首先要确定第一个投影平面$P$，要让惯量的分量最大化，也就是需要将$N_I$中的每个点投影到该平面$P$上面的点（$H_i$）到原点（$O=G_I$）的距离$OH_i$的加权平方和最大，权重为$f_{i\cdot}$：
+$$
+\max \\; \sum_{i=1}^{I} f_{i \cdot} (OH_i)^2
+$$
