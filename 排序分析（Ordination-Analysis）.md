@@ -64,3 +64,8 @@ f_{11} & f_{12} & \dots & f_{1J}\\\\
 f_{I1} & f_{I2} & \dots & f_{IJ}\\\\
 \end{pmatrix}
 $$
+
+然后我们可以定义变量$V_1$两个类别之间的卡方距离：
+$$
+d_{\chi^2}(i, i') = \sum_{j=1}^J \frac{1}{f}\left(\frac{f_{ij}}{f_{i\cdot}} - \frac{f_{i'j}}{f_{i'\cdot}}\right)^2
+$$
