@@ -148,12 +148,20 @@ $$
 - $\lambda_s$：第$s$个特征值（$s$-th eigenvalues, inertia associated with $s$ th axis）
 - $\frac{f_{ij}}{f_{i \cdot}}$：normalized $j$-the element of profile $i$
 
-这就相当于在第$s$轴上计算每一列$j$的重心（barycenter），权重为$\frac{f_{ij}}{f_{i\cdot}}$，然后再除以相应的$\sqrt{\lambda_s}$。这样，$\lambda_s$越小，重心就越是远离原点（origin）。
+- 这就相当于在第$s$轴上计算每一列$j$的重心（barycenter），权重为$\frac{f_{ij}}{f_{i\cdot}}$，然后再除以相应的$\sqrt{\lambda_s}$。
+- 这样，$\lambda_s$越小，重心就越是远离原点（origin）。
 
 相似的，
 $$
 G_s(j) = \frac{1}{\sqrt{\lambda_s}} \sum_{i=1}^I \frac{f_{ij}}{f_{\cdot j}} F_s(i)
 $$
+- 行和列的关联越是紧密，其在图中的距离就越是相近。
+
+#### (8) 结果的进一步理解
+$$
+\frac{\text{projected inertia of } M_i \text{ on } u_s}{\text{total inertia of } M_i} = \frac{f_{i\cdot} (OH_i^s)^2}{f_{i\cdot} (OM_i)^2} = \cos^2(\vec{OM_i}, u_s)
+$$
+
 
 #### 实例代码
 ```
