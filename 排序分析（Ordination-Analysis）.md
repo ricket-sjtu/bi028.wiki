@@ -69,14 +69,10 @@ $$
 #### (2) 定义卡方距离
 定义变量$V_1$两个类别之间的卡方距离：
 $$
-d_{\chi^2}(i, i') = \sum_{j=1}^J \frac{1}{f_{\cdot j}}\left(\frac{f_{ij}}{f_{i\cdot}} - \frac{f_{i'j}}{f_{i'\cdot}}\right)^2
-$$
-而其到平均的卡方距离为：
-$$
-d_{\chi^2}(i, G_I) = \sum_{j=1}^J \frac{1}{f_{\cdot j}}\left(\frac{f_{ij}}{f_{i\cdot}} - f_{\cdot j}\right)^2
+d_{\chi^2}(i, i') = \sum_{j=1}^J \frac{1}{f_{\cdot j}}\left(\frac{f_{ij}}{f_{i\cdot}} - \frac{f_{i'j}}{f_{i'\cdot}}\right)^2; d_{\chi^2}(i, G_I) = \sum_{j=1}^J \frac{1}{f_{\cdot j}}\left(\frac{f_{ij}}{f_{i\cdot}} - f_{\cdot j}\right)^2
 $$
 基于同样的原理，定义列变量$V_2$不同分类之间的距离：
 $$
-d_{\chi^2}(j, j') = \sum_{i=1}^I \frac{1}{f_{i \cdot}}\left(\frac{f_{ij}}{f_{\cdot j}} - \frac{f_{ij'}}{f_{\cdot j'}}\right)^2\\
+d_{\chi^2}(j, j') = \sum_{i=1}^I \frac{1}{f_{i \cdot}}\left(\frac{f_{ij}}{f_{\cdot j}} - \frac{f_{ij'}}{f_{\cdot j'}}\right)^2 ;
 d_{\chi^2}(j, G_J) = \sum_{i=1}^I \frac{1}{f_{i \cdot}}\left(\frac{f_{ij}}{f_{\cdot j}} - f_{i \cdot}\right)^2
 $$
