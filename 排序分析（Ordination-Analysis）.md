@@ -56,6 +56,7 @@
 ### 1. PCA
 
 ### 2. CA
+#### (1) 将数据处理成列联表
 CA常用于处理一组个体（individuals），多个分类变量的情况，这样我们可以构建列联表，例如对于分类变量$V_1$（类别数为$I$）和变量$V_2$（类别数为$J$），我们可以构建$I \times J$的列联表，这里每个元素$f_{ij}$分别代表对应分类$(i, j)$的频率：
 $$
 f = \begin{pmatrix}
@@ -65,11 +66,16 @@ f_{I1} & f_{I2} & \dots & f_{IJ}\\\\
 \end{pmatrix}
 $$
 
-然后我们可以定义变量$V_1$两个类别之间的卡方距离：
+#### (2) 定义卡方距离
+定义变量$V_1$两个类别之间的卡方距离：
 $$
 d_{\chi^2}(i, i') = \sum_{j=1}^J \frac{1}{f_{\cdot j}}\left(\frac{f_{ij}}{f_{i\cdot}} - \frac{f_{i'j}}{f_{i'\cdot}}\right)^2
 $$
-而其到平均的距离为：
+而其到平均的卡方距离为：
 $$
 d_{\chi^2}(i, G_1) = \sum_{j=1}^J \frac{1}{f_{\cdot j}}\left(\frac{f_{ij}}{f_{i\cdot}} - f_{\cdot j}\right)^2
+$$
+基于同样的原理，定义列变量$V_2$不同分类之间的距离：
+$$
+d_{\chi^2}(j, j') = \sum_{i=1}^I \frac{1}{f_{i \cdot}}\left(\frac{f_{ij}}{f_{\cdot j}} - \frac{f_{ij'}}{f_{\cdot j'}}\right)^2
 $$
