@@ -79,10 +79,10 @@ $$
 其中$G_I$和$G_J$分别为行平均（row mean profile）和列平均（column mean profile）。
 
 如果$V_1$和$V_2$独立，则
-- $\frac{f_{ij}}{f_{i \cdot}} = f_{\cdot j}\; \forall i, j$
+- $\frac{f_{ij}}{f_{i \cdot}} = f_{\cdot j}\\; \forall i, j$
   * the profiles are the same as the row mean profile;
   * the profiles $N_I$ just become a single point, $G_I$, thus the cloud of the points has $\text{inertia}=0$
-- $\frac{f_{ij}}{f_{\cdot j}} = f_{i \cdot}\; \forall i, j$
+- $\frac{f_{ij}}{f_{\cdot j}} = f_{i \cdot}\\; \forall i, j$
   * the profiles are the same as the column mean profile;
   * the profiles $N_J$ just become a single point, $G_J$, thus the cloud of the points has $\text{inertia}=0$
 #### (3) 
