@@ -111,3 +111,14 @@ $$
 确定了第一个轴$u_1$后，再同样确定第二个轴$u_2$，但必须保证$u_2 \perp u_1$。
 
 在第$s$个正交轴上，对应的惯量值$f_{i\cdot} (OH_i^s)^2 = \lambda_s$，也就是第$s$个特征值。
+
+#### （5）可视化分析（Visualization）
+将$N_I$与$N_J$都分别投影到2-3个正交轴形成的平面或三维空间中，就可以进行可视化分析：
+- 该点离原点越近，表明其profile与平均值越是相似；
+- 变量1的水平$i$与变量2的水平$j$，表明$i$与$j$越是相关，反之亦然
+- 利用专业知识，分别观察不同的投影轴拆分的不同变量的不同因素
+
+#### (6) 分析第$s$轴（axis）解释惯量的百分比：
+$$
+\frac{\text{Projected inertia of } N_I \text{on } u_s}{\text{Total inertia of } N_I} = \frac{\sum_{i=1}^I f_{i\cdot} (OH_i^s)^2}{\sum_{i=1}^I f_{i\cdot} (OM_i)^2} = \frac{\lambda_s}{\sum_{k=1}^K \lambda_k}
+$$ 
