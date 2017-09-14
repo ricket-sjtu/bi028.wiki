@@ -1,7 +1,7 @@
 
 ## 1. 什么是排序分析（ordination analysis）
 
-所谓排序分析（ordination analysis），最早是生态学（ecology）中研究群落（communities）的一大类多元分析手段，将某个地区调查的不同环境（site）以及所对应的物种组成（species），按照相似度（similarity）或距离（distance）对site进行排序，从而分析各个site或species与环境因子之间的关系。其目的是把多维空间压缩到低维空间（如二维），并且保证因维数降低而导致的信息量损失尽量少，实体（site或species）按其相似关系重新排列，提高其可理解性（interpretability）；同时，通过统计手段检验排序轴（ordination axis）是否能真正代表环境因子的梯度（gradient）。
+所谓排序分析（ordination analysis），最早是生态学（ecology）中研究群落（communities）的一大类多元分析手段，将某个地区调查的不同环境（site）以及所对应的物种组成（species），按照相似度（similarity）或距离（distance）对site在排序轴上（ordination axes）进行排序，将其表示为沿一个或多个排序轴排列的点，从而分析各个site或species与环境因子之间的关系。其目的是把多维空间压缩到低维空间（如二维），并且保证因维数降低而导致的信息量损失尽量少，实体（site或species）按其相似关系重新排列，提高其可理解性（interpretability）；同时，通过统计手段检验排序轴（ordination axes）是否能真正代表环境因子的梯度（gradient）。
 
 如今，排序分析也被广泛应用到微生物组（microbiome）的分析中。
 
@@ -9,7 +9,7 @@
 
 1. 间接排序法（indirect ordination analysis）：在特定的梯度（环境轴）上探讨物种的变化情况。
 - 主成份分析（principal component analysis, PCA）
-- 对应分析（correspondence analysis, CA）
+- 对应分析（correspondence analysis, CA）：CA处理的是将分类数据处理成的列联表（contingency table），然后计算惯量（inertia），将惯量采用类似PCA的手段，投影到低维空间的多元统计学方法。
 - 去趋势对应分析（detrended correspondence analysis, DCA）：`vegan::decorana()`
 - 非度量多维缩放分析（nonmetric multidimensional scaling analysis, NMDS）
 
@@ -17,7 +17,7 @@
 - 冗余分析（redundancy analysis, RDA）
 - 典型对应分析（canonical correspondence analysis, CCA）
 - 去趋势典型对应分析（detrended canonical correspondence analysis, DCCA）
-- 协惯量分析（co-inertia analysis, CoIA）
+- 协惯量分析（co-inertia analysis, CoIA）：分析两个数据集之间的协方差。常用的R函数包括`ade4::coinertia()`， `made4::cia()`， `made4::mcoa()`
 
 其中PCA和RDA是基于线性模型（linear model）的，而CA、DCA、CCA、DCCA是基于单峰（unimodal）模型。
 
@@ -30,4 +30,37 @@
   * 如果小于3.0, 线性模型的结果要好于单峰模型
 
 
-3. 
+
+
+## 3. 排序分析实例 
+
+### 3.1 对应分析实例应用
+
+### 3.2 典型对应分析实例
+
+### 3.3 冗余分析实例
+
+### 3.4 协惯量分析实例
+
+这里采用的是R中的`made4::cia()`函数进行分析的实例：
+- `made4::cia(df1, df2, cia.nf=2, cia.scan=FALSE, nsc=TRUE,...)`
+#### 参数
+  * `df1, df2`：两个类别可为“matrix”、“data.frame”、“ExpressionSet”、“marrayRaw”类型的数据集，必须有相同的行；
+  * `cia.nf`：整数类型，协惯量分析保留的轴数量；
+  * `cia.scan`：逻辑类型，是否绘制协惯量分析的特征值图（scree plot），以便选择`cia.nf`；
+  * `nsc`：逻辑类型，是否在协惯量分析中采用非对称对应分析（Non-Symmetric Correspondence analysis, NSC）`ade4::dudi.nsc()`，推荐使用；如果不使用的话，则`df1`采用常规对应分析`dudi.coa(df1)`进行分析，而`df2`则采用行加权对应分析（Row-Weighted COrrespondence Analsyis RWCoA）`ade4::rwcoa(df2, w)`进行，这里的$w$为由`df1`对应分析返回的权重
+#### 返回结果
+  * `cia.result$coinertia$RV`：取值在0-1之间，反映两数据集的全局相似性（global similarity）
+
+## 附录：关于ordination analysis的理论知识
+### 1. PCA
+
+### 2. CA
+CA常用于处理一组个体（individuals），多个分类变量的情况，这样我们可以构建列联表，例如对于分类变量$V_1$（类别数为$I$）和变量$V_2$（类别数为$J$），我们可以构建$I \times J$的列联表，这里每个元素$f_{ij}$分别代表对应分类$(i, j)$的频率：
+$$
+f = \left(\begin{array}{cccc}
+f_{11} & f_{12} & \dots & f_{1J} \\
+\vdots & \vdots & \ddots & \vdots \\
+f_{I1} & f_{I2} & \dots & f_{IJ}  
+\end{array}\right)
+$$
