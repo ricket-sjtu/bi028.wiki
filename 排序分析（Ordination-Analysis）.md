@@ -58,9 +58,9 @@
 ### 2. CA
 CA常用于处理一组个体（individuals），多个分类变量的情况，这样我们可以构建列联表，例如对于分类变量$V_1$（类别数为$I$）和变量$V_2$（类别数为$J$），我们可以构建$I \times J$的列联表，这里每个元素$f_{ij}$分别代表对应分类$(i, j)$的频率：
 $$
-f = \begin{bmatrix}
-f_{11} & f_{12} & \dots & f_{1J}\\
-\vdots & \vdots & \ddots & \vdots\\
-f_{I1} & f_{I2} & \dots & f_{IJ}\\
-\end{bmatrix}
+f = \begin{pmatrix}
+f_{11} & f_{12} & \dots & f_{1J}\\\
+\vdots & \vdots & \ddots & \vdots\\\
+f_{I1} & f_{I2} & \dots & f_{IJ}\\\
+\end{pmatrix}
 $$
