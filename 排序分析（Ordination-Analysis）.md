@@ -136,7 +136,24 @@ dim 4 0.006243913               10.06088                         100.00000
 - 在CA中，特征值也就是惯量的值在0-1范围内；这跟PCA有很大的不同，在PCA中，$\lambda \ge 1$；
 - 当存在某个特征值为1，说明存在明显的结构，也就是列联表表现为分块矩阵（block），也就是说，行变量的某些类仅与列变量的某些类相关；
 
-#### (7) 
+#### (7) 如何将行变量和列变量同时显示在一个图中
+
+出于展示的要求，需将行变量和列变量同时显示在同一个坐标中，这样，需要对行、列坐标进行转换，两者符合这样的性质：
+$$
+F_s(i) = \frac{1}{\sqrt{\lambda_s}} \sum_{j=1}^J \frac{f_{ij}}{f_{i \cdot}} G_s(j)
+$$ 
+其中
+- $F_i(s)$：变量$V_1$中，第$i$行类在第$s$轴的坐标（coordinate of row $i$ on $s$-th axis）
+- $G_j(s)$：变量$V_2$中，第$j$列类在第$s$轴的坐标（coordinate of column $j$ on $s$-th axis）
+- $\lambda_s$：第$s$个特征值（$s$-th eigenvalues, inertia associated with $s$ th axis）
+- $\frac{f_{ij}}{f_{i \cdot}}$：normalized $j$-the element of profile $i$
+
+这就相当于在第$s$轴上计算每一列$j$的重心（barycenter），权重为$\frac{f_{ij}}{f_{i\cdot}}$，然后再除以相应的$\sqrt{\lambda_s}$。这样，$\lambda_s$越小，重心就越是远离原点（origin）。
+
+相似的，
+$$
+G_s(j) = \frac{1}{\sqrt{\lambda_s}} \sum_{i=1}^I \frac{f_{ij}}{f_{\cdot j}} F_s(i)
+$$
 
 #### 实例代码
 ```
