@@ -97,4 +97,6 @@ $$
 & = & \frac{\chi^2}{n} = \phi^2
 \end{array}
 $$
-这里$\phi^2$可以反映两个变量的关联强度（link strength）。
+- 这里$\phi^2$可以反映两个变量的关联强度（link strength）；
+- 这样惯量（$\text{Inertia}$）的计算就转化为偏离独立假设的分值（$\chi^2$）；
+- 同样的，$\text{Inertia}(N_J, G_J) = \text{Inertia}(N_I, G_I) = \phi^2$，这称为对偶（duality）。
