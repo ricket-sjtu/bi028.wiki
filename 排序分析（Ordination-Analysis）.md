@@ -123,12 +123,10 @@ $$
 \frac{\text{Projected inertia of } N_I \text{ on } u_s}{\text{Total inertia of } N_I} = \frac{\sum_{i=1}^I f_{i\cdot} (OH_i^s)^2}{\sum_{i=1}^I f_{i\cdot} (OM_i)^2} = \frac{\lambda_s}{\sum_{k=1}^K \lambda_k}
 $$
 这里是一个例子：
-
-|  | Inertia | Inertia (%) |
-| --- | --- | --- |
-| F1 | 0.0833 | 54.75 | 
-| F2 | 0.0374 | 24.60 |
-| F3 | 0.0217 | 14.23 |
-| F4 | 0.0079 | 5.18 |
-| F5 | 0.0009 | 1.25 |
-| Sum | 0.1522 | 100 | 
+```
+       eigenvalue percentage of variance cumulative percentage of variance
+dim 1 0.035401539               57.04286                          57.04286
+dim 2 0.013114735               21.13190                          78.17476
+dim 3 0.007301114               11.76436                          89.93912
+dim 4 0.006243913               10.06088                         100.00000
+```
