@@ -222,3 +222,26 @@ colnames(test) <- c("Perc.sweet", "Perc.sour", "Perc.bitter")
 ca.test <- CA(test)
 ```
 观察一下点图在Dim1和Dim2发生了什么变化？
+
+### 3. MCA (Multiple correspondence analysis)
+
+MCA与CA不同，其应对的数据是下面的这种数据：
+$$
+f = \begin{pmatrix}
+f_{11} & f_{12} & \dots & f_{1J}\\\\
+\vdots & \vdots & \ddots & \vdots\\\\
+f_{I1} & f_{I2} & \dots & f_{IJ}\\\\
+\end{pmatrix}
+$$
+包含了$I$个个体（individuals），$J$个分类变量，其中第$j$个分类变量具有$K_j$个类，需要将对应的数据进行转换。
+
+#### (1) 转换为指示矩阵
+$$
+y = \begin{pmatrix}
+y_{11} & y_{12} & \dots & y_{1K}\\\\
+\vdots & \vdots & \ddots & \vdots\\\\
+y_{I1} & y_{I2} & \dots & y_{IK}\\\\
+\end{pmatrix}
+$$
+- 假设对于第$j$个变量，假设有4个分类，则需要将其转换为“1 0 0 0”、“0 1 0 0”……这种分类指示向量；
+- 这样矩阵的列数就变为$\sum_{j=1}^J K_j$，源矩阵就变为$I \times \sum_{j=1}^J K_j$的矩阵
