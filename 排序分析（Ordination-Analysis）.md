@@ -9,7 +9,18 @@
 
 1. 间接排序法（indirect ordination analysis）：在特定的梯度（环境轴）上探讨物种的变化情况。
 - 主成份分析（principal component analysis, PCA）
-- 对应分析（correspondence analysis, CA）：CA处理的是将分类数据处理成的列联表（contingency table），然后计算惯量（inertia），将惯量采用类似PCA的手段，投影到低维空间的多元统计学方法。
+  * `stats::prcomp()`
+  * `stats::princomp()`
+  * `FactoMineR::PCA()`
+  * `ade4::dudi.pca()`
+  * `ExPosition::epPCA()`
+  * `vegan::rda()`
+- 对应分析（correspondence analysis, CA）：CA处理的是将分类数据处理成的列联表（contingency table），然后计算惯量（inertia），将惯量采用类似PCA的手段，投影到低维空间的多元统计学方法。进行CA分析的R函数有：
+  * `MASS::corresp()`
+  * `FactoMineR::CA()`
+  * `ade4::coa()`
+  * `ca::ca()`
+  * `ExPosition::epCA()`
 - 去趋势对应分析（detrended correspondence analysis, DCA）：`vegan::decorana()`
 - 非度量多维缩放分析（nonmetric multidimensional scaling analysis, NMDS）
 
@@ -72,6 +83,9 @@ $$
 $$
 d_{\chi^2}(i, i') = \sum_{j=1}^J \frac{1}{f_{\cdot j}}\left(\frac{f_{ij}}{f_{i\cdot}} - \frac{f_{i'j}}{f_{i'\cdot}}\right)^2; d_{\chi^2}(i, G_I) = \sum_{j=1}^J \frac{1}{f_{\cdot j}}\left(\frac{f_{ij}}{f_{i\cdot}} - f_{\cdot j}\right)^2
 $$
+- 这里的距离类似欧氏距离$\left(\frac{f_{ij}}{f_{i\cdot}} - \frac{f_{i'j}}{f_{i'\cdot}}\right)^2$，但同时还考虑了一个权重，也就是每一列（column）的权重$\frac{1}{f_{\cdot j}}$；
+- $\frac{f_{ij}}{f_{i\cdot}}$相当于第$i$行在第$j$列的标准化坐标（normalized coordinate）
+
 基于同样的原理，定义列变量$V_2$不同分类之间的距离：
 $$
 d_{\chi^2}(j, j') = \sum_{i=1}^I \frac{1}{f_{i \cdot}}\left(\frac{f_{ij}}{f_{\cdot j}} - \frac{f_{ij'}}{f_{\cdot j'}}\right)^2 ;
