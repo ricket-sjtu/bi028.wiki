@@ -202,6 +202,11 @@ test <- data.frame(matrix(c(10,0,0,0,9,1,0,3,7), nrow=3, byrow=T),
 colnames(test) <- c("Perc.sweet", "Perc.sour", "Perc.bitter")
 ca.test <- CA(test)
 ```
+我们可以看到
+- 在第一维，可以很容易将sweet与其他sour、bitter分开，因为其eigenvalue是1；
+- 在第二维，可以将sour和bitter分开，当两者联系加强后，两者在第二维的距离变近，导致判别能力变弱，对应的eigenvalue也减小；
+- 如果两个变量具有非常强的相关性，则总的inertia会接近保留轴axes的数量`n.axes`；
+- 这里有排他性相关（exclusive association）的概念，也就是这里sweet只会被识别为”perceived sweet“。
 这就是一个分块的例子，我们可以将sour与bitter的联系加强：
 ```
 test <- data.frame(matrix(c(10,0,0,0,7,3,0,4,6), nrow=3, byrow=T), 
@@ -209,8 +214,11 @@ test <- data.frame(matrix(c(10,0,0,0,7,3,0,4,6), nrow=3, byrow=T),
 colnames(test) <- c("Perc.sweet", "Perc.sour", "Perc.bitter")
 ca.test <- CA(test)
 ```
+另一种极端的情况（对角矩阵）：
+```
+test <- data.frame(matrix(c(10,0,0,0,9,0,0,0,8), nrow=3, byrow=T), 
+                 row.names=c("Sweet", "Sour", "Bitter"))
+colnames(test) <- c("Perc.sweet", "Perc.sour", "Perc.bitter")
+ca.test <- CA(test)
+```
 观察一下点图在Dim1和Dim2发生了什么变化？
-我们可以看到
-- 在第一维，可以很容易将sweet与其他sour、bitter分开，因为其eigenvalue是1；
-- 在第二维，可以将sour和bitter分开，当两者联系加强后，两者在第二维的距离变近，导致判别能力变弱，对应的eigenvalue也减小；
-- 如果两个变量具有非常强的相关性，则总的inertia会接近保留轴axes的数量`n.axes`。
