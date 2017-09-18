@@ -33,6 +33,11 @@
   * `aregImpute()`：采用additive regression, bootstrapping, predictive mean matching等手段
   * 假设线性模型；
   * Fisher最优打分（optimum scoring method）策略可用于预测缺失的分类变量
+- `Amelia`
+  * multiple imputation to create more robust and reduce bias
+  * 基于bootstrap的经验贝叶斯方法（empirical bayesian, EMB）估计
+  * 可用于横截面数据（cross-sectional）以及时间序列数据（time-series）
+  * 与MICE不同，其基于的统计学原理是多元正态分布（multivariate normal, MVN）
 
 ## 案例1
 ```
@@ -71,3 +76,21 @@ airquality.imputed$imp$Ozone  # data.frame with 5 columns
 airquality.complete <- complete(airquality.imputed, 2)
 dim(airquality.complete)
 ```
+
+### 案例2
+```
+library(Amelia)
+library(missForest)
+data(iris)
+iris.mis <- prodNA(iris, noNA=.1)
+iris.amelia <- amelia(iris.mis, m=5, parallel="multicore", 
+                    noms="Species", idvars=c())
+iris.amelia$imputations[[1]] # first imputed data set
+
+## write the results as 1.csv, 2.csv, ..., 5.csv
+write.amelia(iris.amelia, file.stem="./")
+
+## plot the distributions for both observed and imputed variables
+plot(iris.amelia)
+```
+
