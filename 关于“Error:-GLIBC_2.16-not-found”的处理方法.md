@@ -13,3 +13,8 @@ rpm2cpio libstdc++-4.8.5-11.el7.x86_64.rpm | cpio -idmv
 cd ~
 LD_LIBRARY_PATH="~/libenv/lib/x86_64-linux-gnu:~/libenv/lib64" ~/libenv/lib/x86_64-linux-gnu/ld-2.17.so `which python`
 ```
+
+或者
+```
+~/libenv/lib/x86_64-linux-gnu/ld-2.17.so --library-path ~/libenv/lib64:~/libenv/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH:~/gcc-5.2.0/lib64:/usr/lib64 `which python`
+```
