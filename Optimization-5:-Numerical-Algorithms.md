@@ -32,7 +32,7 @@ $$
 | --- | --- |
 | Linear SVM | $\frac{1}{n}\sum_{i=1}^n \max(0, 1-y_i\langle \mathbf{x}_i, \mathbf{w}\rangle) + \frac{\lambda}{2}\lVert \mathbf{w}\rVert_2^2$ |
 | $\ell_1$-regularized logistic regression | $\frac{1}{n}\sum_{i=1}^n \log(1 + \exp(-y_i\langle \mathbf{x}_i, \mathbf{w}\rangle)) + \lambda \lVert \mathbf{w}\rVert_1$ |
-| $\epsilon$-insensitive classifier | $\frac{1}{n}\sum_{i=1}^n \max(0, 1-y_i\langle \mathbf{x}_i, \mathbf{w}\rangle - \epsilon) + \frac{\lambda}{2}\lVert \mathbf{w}\rVert_2^2$ |
+| $\epsilon$-insensitive classifier | $\frac{1}{n}\sum_{i=1}^n \max(0, \| y_i - \langle \mathbf{x}_i, \mathbf{w}\rangle \| - \epsilon) + \frac{\lambda}{2}\lVert \mathbf{w}\rVert_2^2$ |
 ## 2. Direct method
 
 ### 2.1 Nelder-Mead
