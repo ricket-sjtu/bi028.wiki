@@ -21,6 +21,16 @@ When we say unconstrained, it means $\mathcal{C} = \mathbb{R}^d$.
   * Choose step size $\eta_t$
   * $x_{t+1} = x_t - \eta_t \nabla f(x_t)$
 - **Output**: $x_{T+1}$
+
+#### Two schemes for selecting $\eta_t$
+##### Exact line-search
+$$
+\eta_t \in \arg\min_{\eta>0} f(x_t - \eta \nabla f(x_t))
+$$
+
+##### Inexact line-search
+
+
 ### 1.1 Newton's method（牛顿法）
 
 ### 1.2 Quasi-Newton method（拟牛顿法）
