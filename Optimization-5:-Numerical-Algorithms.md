@@ -9,9 +9,18 @@ where
 
 ## 1. Gradient-based approach
 
-### Basic Gradient method: Unconstrained optimization problems
+### 1.0 Basic Gradient method: Unconstrained optimization problems
 When we say unconstrained, it means $\mathcal{C} = \mathbb{R}^d$.
 
+#### Gradient Descent Method
+- **Input**: $f: \mathbb{R}^d \to \mathbb{R}$
+- **Initialize**: $x_0 \in \mathbb{R}^d$
+- **Parameter**: $T$ the iterations
+- $t = 0$
+- **for** $t = 1$ to $T$:
+  * Choose step size $\eta_t$
+  * $x_{t+1} = x_t - \eta_t \nabla f(x_t)$
+- **Output**: $x_{T+1}$
 ### 1.1 Newton's method（牛顿法）
 
 ### 1.2 Quasi-Newton method（拟牛顿法）
