@@ -23,8 +23,10 @@ $$
   * can be **non-smooth**, possibly **non-convex**
 - $\mathbf{w}$: the parameters to be learn;
 - $\{\mathbf{x}_i, \mathbf{y}_i\}$: the training data;
-- $\Omega(\mathbf{w})$: regularizer term;
+- $\Omega(\mathbf{w})$: convex and non-negative **regularization term**;
 - $\lambda$: tuning parameter
+
+
 ## 2. Direct method
 
 ### 2.1 Nelder-Mead
