@@ -13,7 +13,7 @@
 ### 1.6 Nesterov
 Many machine learning algorithms have the objective function in this form:
 $$
-\min_{\mathbf{w}}\; J(\mathbf{w}) = L_{emp}(\mathbf{w}) + \lambda \Omega(\mathbf{w})
+\min_{\mathbf{w}} J(\mathbf{w}) = L_{emp}(\mathbf{w}) + \lambda \Omega(\mathbf{w})
 $$
 where 
 - $L_{emp}$ is the convex and non-negative **empirical loss function**
