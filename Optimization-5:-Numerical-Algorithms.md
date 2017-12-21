@@ -1,0 +1,32 @@
+## 1. Gradient-based approach
+
+### 1.1 Newton's method（牛顿法）
+
+### 1.2 Quasi-Newton method（拟牛顿法）
+
+### 1.3 BFGS
+
+### 1.4 L-BFGS
+
+### 1.5 L-BFGS-B
+
+### 1.6 Nesterov
+Many machine learning algorithms have the objective function in this form:
+$$
+\min_{\mathbf{w}}\; J(\mathbf{w}) = L_{emp}(\mathbf{w}) + \lambda \Omega(\mathbf{w})
+$$
+where 
+- $L_{emp}$ is the convex and non-negative **empirical loss function**
+$$
+L_{emp}(\mathbf{w}) := \frac{1}{n} \sum_{i=1}^n \ell(\mathbf{x}_i, \mathbf{y}_i; \mathbf{w}) 
+$$
+  * can be **non-smooth**, possibly **non-convex**
+- $\mathbf{w}$: the parameters to be learn;
+- $\{\mathbf{x}_i, \mathbf{y}_i\}$: the training data;
+- $\Omega(\mathbf{w})$: regularizer term;
+- $\lambda$: tuning parameter
+## 2. Direct method
+
+### 2.1 Nelder-Mead
+
+### 2.2 
