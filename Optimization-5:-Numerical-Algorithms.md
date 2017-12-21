@@ -26,6 +26,11 @@ $$
 - $\Omega(\mathbf{w})$: convex and non-negative **regularization term**;
 - $\lambda$: tuning parameter
 
+#### (1) Examples
+
+| Model | Cost function |
+| --- | --- |
+| Linear SVM | $\frac{1}{n}\sum_{i=1}^n \max(0, 1-y_i\langle \mathbf{x}_i, \mathbf{w}\rangle)$ |
 
 ## 2. Direct method
 
