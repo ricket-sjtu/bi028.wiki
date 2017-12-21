@@ -22,14 +22,19 @@ When we say unconstrained, it means $\mathcal{C} = \mathbb{R}^d$.
   * $x_{t+1} = x_t - \eta_t \nabla f(x_t)$
 - **Output**: $x_{T+1}$
 
-#### Two schemes for selecting $\eta_t$
-##### Exact line-search
+### Two schemes for selecting $\eta_t$
+#### Exact line-search
 $$
 \eta_t \in \arg\min_{\eta>0} f(x_t - \eta \nabla f(x_t))
 $$
 
-##### Inexact line-search
-
+#### Inexact line-search
+- **Input**: $f:\mathbb{R}^d \to \mathbb{R}, \mathbf{x}_t$
+- **Parameter**: $\alpha \in (0,1), \beta \in (0,1)$
+- $\eta_t = 1$
+- **while** $f(x_t - \eta_t \nabla f(x_t)) > f(x_t) - \alpha \eta_t \lVert \nabla f(x_t) \rVert)2^2$
+  * $\eta_t = \beta \eta_t$
+- **Output**: $\eta_t$
 
 ### 1.1 Newton's method（牛顿法）
 
