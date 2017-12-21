@@ -1,6 +1,16 @@
+
+In many real-world applications of computer science, one often encounters the numerical optimization problems in this form:
+$$
+\min_{x \in \mathcal{C}} f(x)
+$$
+where
+- $x \in \mathbb{R}^d$ is within a (closed) constraint set $\mathcal{C} \subseteq \mathbb{R}^d$
+- $f: \mathbb{R}^d \to \mathbb{R}$
+
 ## 1. Gradient-based approach
 
-### Gradient method
+### Basic Gradient method: Unconstrained optimization problems
+When we say unconstrained, it means $\mathcal{C} = \mathbb{R}^d$.
 
 ### 1.1 Newton's method（牛顿法）
 
@@ -46,5 +56,9 @@ $$
 
 1. Equality-constraint （等式约束） can easily be relaxed using the Lagrangian multipler methods (拉格朗日乘子法)；
 2. Inequality-constrained (不等式约束)
-3. Alternating direction multiplier method (ADMM，交替方向乘子法) can be used to $L_1$-regularized optimization problem, $\min_w \sum f_i(w) + \langle w \rangle_1$. For ADMM, the loss function does not need to be differentiable. The advantage for ADMM is that it is easy to implement and parallelized. However, ADMM has a very low convergence rate.
+3. Alternating direction multiplier method (ADMM，交替方向乘子法) can be used for any convex function, such as $L_1$-regularized optimization problem, $\min_w \sum f_i(w) + \langle w \rangle_1$. For ADMM, the loss function does not need to be differentiable, but should be convex. The advantage for ADMM is that it is easy to implement and parallelized. However, ADMM has a **very low convergence rate**.
 > We emphasize that for any particular problem, it is likely that another method will perform better than ADMM, or that some variation on ADMM will substantially improve performance.
+4. Gradient descent (GD，梯度下降), conjugate gradient (CG, 共轭梯度), BFGS, and L-BFGS-B can only work with differentiable functions. GD and CG should be applied to non-constrained functions, whereas BFGS and L-BFGS-B can be applied to constrained function.
+5. Gradient descent can be modified to handle constraints, which are called the __projected gradient descent algorithms__.
+6. If some more technical conditions on the objective ff hold (i.e., smoothness and strong convexity), gradient descent and its variants (**projected gradient descent**, **proximal gradient descent**, etc.) have worst-case convergence bounds that beat ADMM.
+7. What ADMM does get you is the ability to perform **distributed optimization (分布式计算)** without any apology (i.e., it will work for any convex problem). It lets you break up a larger problem into smaller, more manageable chunks. The smaller chunks can be solved using your favorite solver (including GD).
