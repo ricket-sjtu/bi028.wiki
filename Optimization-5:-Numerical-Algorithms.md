@@ -30,7 +30,7 @@ $$
 
 | Model | Cost function |
 | --- | --- |
-| Linear SVM | $\frac{1}{n}\sum_{i=1}^n \max(0, 1-y_i\langle \mathbf{x}_i, \mathbf{w}\rangle) + \frac{\lambda}{2}\| \mathbf{w}\|^2$ |
+| Linear SVM | $\frac{1}{n}\sum_{i=1}^n \max(0, 1-y_i\langle \mathbf{x}_i, \mathbf{w}\rangle) + \frac{\lambda}{2}\lVert \mathbf{w}\rVert^2$ |
 
 ## 2. Direct method
 
