@@ -32,7 +32,7 @@ $$
 - **Input**: $f:\mathbb{R}^d \to \mathbb{R}, \mathbf{x}_t$
 - **Parameter**: $\alpha \in (0,1), \beta \in (0,1)$
 - $\eta_t = 1$
-- **while** $f(x_t - \eta_t \nabla f(x_t)) > f(x_t) - \alpha \eta_t \lVert \nabla f(x_t) \rVert)2^2$
+- **while** $f(x_t - \eta_t \nabla f(x_t)) > f(x_t) - \alpha \eta_t \lVert \nabla f(x_t) \rVert_2^2$
   * $\eta_t = \beta \eta_t$
 - **Output**: $\eta_t$
 
